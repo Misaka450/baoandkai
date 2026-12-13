@@ -5,6 +5,8 @@ services:
     image: postgres:17-alpine
     container_name: bbkk-db
     restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 64m
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-bbkk}
       POSTGRES_USER: ${POSTGRES_USER:-bbkk}

@@ -11,7 +11,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@hono/node-server": "^1.13.7",
+    "@hono/node-server": "^2.1.11",
     "archiver": "^8.0.0",
     "bcryptjs": "^3.0.3",
     "dotenv": "^16.4.5",

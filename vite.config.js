@@ -7,12 +7,13 @@ export default defineConfig({
   plugins: [
     react(),
     tsconfigPaths(),
-    visualizer({
+    // 仅在 ANALYZE=1 时生成 dist/stats.html，避免分析报告进生产 dist
+    ...(process.env.ANALYZE === '1' ? [visualizer({
       filename: 'dist/stats.html',
       open: false,
       gzipSize: true,
       brotliSize: true,
-    })
+    })] : []),
   ],
   // 构建提速：使用 Vite 内置的 esbuild 压缩（比 terser 快 5-10 倍），
   // 并在生产包中移除 console / debugger
