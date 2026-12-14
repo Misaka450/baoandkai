@@ -35,7 +35,8 @@ export function safeCompareCsrf(a: string, b: string): boolean {
  * - /api/health：仅 GET 为公开健康检查端点
  * - /api/config：仅 GET 为公开读取，PUT/POST 等写操作必须经过管理员认证与 CSRF 校验
  * - /api/vault/export：必须要求已登录 Session + CSRF + 二次密码校验（非公开路径）
- * - /api/images/*：仅 GET 为公开图片读取
+ * - /api/images/* 与 /uploads/*：图片仅登录后可见，不再设为公开路径；
+ *   GET 请求可安全豁免 CSRF，但仍必须携带有效登录 Cookie 或 Bearer Token
  * - /api/auth/login & /api/auth/check-token：公开鉴权端点
  */
 export function isPublicPath(pathname: string, method: string): boolean {
@@ -44,10 +45,6 @@ export function isPublicPath(pathname: string, method: string): boolean {
   }
 
   if (pathname === '/api/config') {
-    return method === 'GET';
-  }
-
-  if (pathname.startsWith('/api/images/')) {
     return method === 'GET';
   }
 

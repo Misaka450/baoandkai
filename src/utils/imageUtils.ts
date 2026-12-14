@@ -88,6 +88,7 @@ export const loadedImagesCache = new BoundedImageCache(300);
  * 1. 本地 `/uploads/...` 路径 -> 转换为 `/api/images/...` 并追加裁剪压缩参数
  * 2. 如果已是 `/api/images/...` 路径 -> 增补/更新查询参数
  * 3. 外链/Data URL -> 保持原样
+ * 图片统一走需登录的 /api/images/* 或受保护的 /uploads/*；浏览器按后端响应私有缓存半年。
  * 
  * @param url 原始图片 URL
  * @param options 转换选项

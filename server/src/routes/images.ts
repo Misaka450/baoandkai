@@ -132,7 +132,8 @@ images.get('/*', async (c) => {
       return new Response(cachedData, {
         headers: {
           'Content-Type': targetFormat === 'webp' ? 'image/webp' : (MIME_MAP[`.${targetFormat}`] || 'image/jpeg'),
-          'Cache-Control': 'public, max-age=31536000, immutable',
+          // 登录可见图片：仅允许浏览器私有缓存半年（180 天），禁止 CDN/共享代理公开缓存。
+          'Cache-Control': 'private, max-age=15768000, immutable',
           'X-Cache': 'HIT',
         },
       });
@@ -151,7 +152,8 @@ images.get('/*', async (c) => {
       return new Response(rawData, {
         headers: {
           'Content-Type': 'image/gif',
-          'Cache-Control': 'public, max-age=31536000, immutable',
+          // 登录可见图片：仅允许浏览器私有缓存半年（180 天），禁止 CDN/共享代理公开缓存。
+          'Cache-Control': 'private, max-age=15768000, immutable',
         },
       });
     }
@@ -202,7 +204,8 @@ images.get('/*', async (c) => {
     return new Response(processedBuffer, {
       headers: {
         'Content-Type': contentType,
-        'Cache-Control': 'public, max-age=31536000, immutable',
+        // 登录可见图片：仅允许浏览器私有缓存半年（180 天），禁止 CDN/共享代理公开缓存。
+        'Cache-Control': 'private, max-age=15768000, immutable',
         'X-Cache': 'MISS',
       },
     });

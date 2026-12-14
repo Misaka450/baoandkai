@@ -19,10 +19,11 @@ describe('isPublicPath 路径安全性判断', () => {
         expect(isPublicPath('/api/vault/export', 'GET')).toBe(false);
     });
 
-    it('/api/images/* 仅允许 GET 访问图片', () => {
-        expect(isPublicPath('/api/images/test.jpg', 'GET')).toBe(true);
+    it('/api/images/* 与 /uploads/* 仅登录后可见，不再公开', () => {
+        expect(isPublicPath('/api/images/test.jpg', 'GET')).toBe(false);
         expect(isPublicPath('/api/images/test.jpg', 'DELETE')).toBe(false);
         expect(isPublicPath('/api/images/test.jpg', 'POST')).toBe(false);
+        expect(isPublicPath('/uploads/test.jpg', 'GET')).toBe(false);
     });
 
     it('公开认证路由允许访问', () => {

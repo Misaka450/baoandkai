@@ -75,7 +75,8 @@ app.route('/api/upload', upload);
 app.route('/api/images', images);
 app.route('/api/vault', vault);
 
-// 3. 开发模式下托管本地 /uploads 静态资源（生产中由 Nginx 托管）
+// 3. 受鉴权的 /uploads 原图出口：图片仅登录可见。全局 authMiddleware 先拦截未登录请求；
+//    生产由 Nginx 将 /uploads/ 反向代理到此路由，不再直接公开静态目录。
 const MIME_MAP: Record<string, string> = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -104,7 +105,8 @@ app.get('/uploads/*', async (c) => {
   return new Response(data, {
     headers: {
       'Content-Type': contentType,
-      'Cache-Control': 'public, max-age=31536000, immutable',
+      // 登录可见原图：仅浏览器私有缓存半年（180 天），禁止 CDN/共享代理公开缓存。
+      'Cache-Control': 'private, max-age=15768000, immutable',
     },
   });
 });
