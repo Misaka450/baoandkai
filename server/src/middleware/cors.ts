@@ -1,9 +1,26 @@
 import { Context, Next } from 'hono';
 
+function getAllowedOrigins(): string[] {
+    const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+    if (process.env.NODE_ENV === 'production' && allowedOrigins.includes('*')) {
+        throw new Error('生产环境 ALLOWED_ORIGINS 不允许包含通配符 *');
+    }
+
+    return allowedOrigins;
+}
+
+/** 在服务启动时校验 CORS 配置，避免生产环境以通配来源运行。 */
+export function assertCorsConfiguration(): void {
+    getAllowedOrigins();
+}
+
 export async function corsMiddleware(c: Context, next: Next) {
     const origin = c.req.header('Origin');
-    const allowedOriginsStr = process.env.ALLOWED_ORIGINS || '';
-    const allowedOrigins = allowedOriginsStr ? allowedOriginsStr.split(',').map(s => s.trim()) : [];
+    const allowedOrigins = getAllowedOrigins();
     
     let corsOrigin = '';
     if (origin && allowedOrigins.length > 0) {

@@ -4,7 +4,7 @@ import path from 'path';
 import dotenv from 'dotenv';
 
 // 引入中间件
-import { corsMiddleware } from './middleware/cors.js';
+import { assertCorsConfiguration, corsMiddleware } from './middleware/cors.js';
 import { securityMiddleware } from './middleware/security.js';
 import { authMiddleware } from './middleware/auth.js';
 
@@ -30,6 +30,7 @@ import { pool } from './lib/db.js';
 import { errorResponse } from './utils/response.js';
 
 dotenv.config();
+assertCorsConfiguration();
 
 const app = new Hono();
 

@@ -207,8 +207,10 @@ docker run -d --name bbkk-local-db -p 5432:5432 -e POSTGRES_DB=bbkk -e POSTGRES_
 
 执行建表 SQL 初始化结构（可以直接使用 psql、Navicat、DBeaver 或命令行导入）：
 
+> Compose 挂载的 `docker-entrypoint-initdb.d` 脚本只会在 PostgreSQL 数据目录为空时执行。已有数据库卷重启时不会重跑这些脚本；生产库升级需要人工审阅并执行相应 SQL 变更。
+
 ```bash
-# 将 migrations 目录下的两个脚本按次序导入数据库
+# 本地全新数据库：将 migrations 目录下的两个脚本按次序导入
 # 示例：通过 docker exec 导入
 docker exec -i bbkk-local-db psql -U bbkk -d bbkk < server/migrations/001_init.sql
 docker exec -i bbkk-local-db psql -U bbkk -d bbkk < server/migrations/002_sessions.sql
@@ -365,7 +367,7 @@ docker compose -f docker-compose.runtime.yml up -d
 - **静态资源缓存**：`/assets/` 带有编译 Hash 的 JS/CSS 文件开启 1 年不可变长缓存（`Cache-Control: public, immutable`）。
 - **用户媒体直出**：`/uploads/` 本地图片目录直接由 Nginx 挂载读取输出，免去 Node 进程调度损耗，加速首屏渲染。
 - **SPA 路由重写**：`try_files $uri $uri/ /index.html` 保证 React 页面刷新不出现 404。
-- **接口反代**：`/api/` 自动代理转发至 Node.js 服务的 `3001` 端口，并支持最大 20MB 上传体积（`client_max_body_size 20M`）。
+- **接口反代**：`/api/` 自动代理转发至 Node.js 服务的 `3001` 端口；普通 API 请求体上限为 20M，`/api/upload` 上限为 410M，以容纳最多 20 个、每个 20 MiB 的文件及 multipart 开销。
 
 ---
 
@@ -444,7 +446,7 @@ docker compose -f docker-compose.runtime.yml up -d
 - `POST /api/vault/export` - 验证小窝密码打包导出全站回忆数据与媒体归档 🔒
 
 #### 📁 文件上传处理
-- `POST /api/upload` - 上传多媒体图片（支持 Sharp 自动处理与 Exif 读取，单文件限 20MB） 🔒
+- `POST /api/upload` - 上传多媒体图片（支持 Sharp 自动处理与 Exif 读取，单文件限 20 MiB、每次最多 20 个文件） 🔒
 - `DELETE /api/upload/delete` - 删除指定相对路径的图片文件 🔒
 
 > 注：标有 🔒 符号的接口需要管理员认证及 CSRF 验证保护。

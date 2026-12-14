@@ -7,6 +7,10 @@ import { extractStorageKey } from '../utils/url.js';
 
 const upload = new Hono();
 
+const MAX_FILES_PER_REQUEST = 20;
+const MAX_FILE_SIZE_BYTES = 20 * 1024 * 1024; // 单文件 20 MiB
+const MAX_TOTAL_UPLOAD_SIZE_BYTES = MAX_FILES_PER_REQUEST * MAX_FILE_SIZE_BYTES; // 文件内容总量 400 MiB
+
 // 允许的上传文件夹白名单，防止路径遍历攻击
 const ALLOWED_FOLDERS = ['images', 'albums', 'avatars', 'food', 'map', 'timeline', 'todos'];
 
@@ -36,12 +40,10 @@ upload.post('/', async (c) => {
       return errorResponse('没有上传文件', 400);
     }
 
-    const MAX_FILES_PER_REQUEST = 20;
     if (files.length > MAX_FILES_PER_REQUEST) {
       return errorResponse(`单次最多只能上传 ${MAX_FILES_PER_REQUEST} 个文件`, 400);
     }
 
-    const maxFileSize = 20 * 1024 * 1024; // 20MB
     const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
     const MIME_TO_EXT: Record<string, string> = {
       'image/jpeg': 'jpg',
@@ -52,6 +54,7 @@ upload.post('/', async (c) => {
 
     // 第一阶段：先完成所有文件的大小、MIME 类型与 Magic Bytes 校验，任一不通过则整体拒绝，避免产生半截脏文件
     const validatedFiles: Array<{ buffer: Buffer; safeExtension: string }> = [];
+    let totalUploadSizeBytes = 0;
     for (const file of files) {
       // 验证 MIME 类型
       if (!allowedTypes.includes(file.type)) {
@@ -59,8 +62,12 @@ upload.post('/', async (c) => {
       }
 
       // 验证文件大小
-      if (file.size > maxFileSize) {
+      if (file.size > MAX_FILE_SIZE_BYTES) {
         return errorResponse(`文件太大: ${file.name} (${file.size} bytes)`, 400);
+      }
+      totalUploadSizeBytes += file.size;
+      if (totalUploadSizeBytes > MAX_TOTAL_UPLOAD_SIZE_BYTES) {
+        return errorResponse('单次上传文件内容总量不能超过 400 MiB', 400);
       }
 
       // 读取文件内容

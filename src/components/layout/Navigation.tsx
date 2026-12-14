@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
 import Icon, { IconName } from '../icons/Icons'
@@ -51,6 +51,11 @@ export default function Navigation() {
     const [isOpen, setIsOpen] = useState(false)
     const lastScrollYRef = useRef(0)
     const [isModalOpen, setIsModalOpen] = useState(false)
+    const drawerRef = useRef<HTMLElement | null>(null)
+    const menuButtonRef = useRef<HTMLButtonElement | null>(null)
+    const closeButtonRef = useRef<HTMLButtonElement | null>(null)
+    const previouslyFocusedRef = useRef<HTMLElement | null>(null)
+    const previousRootInertRef = useRef<boolean | null>(null)
 
     // 客户端挂载标记
     useEffect(() => {
@@ -61,6 +66,69 @@ export default function Navigation() {
     useEffect(() => {
         setIsOpen(false)
     }, [location.pathname])
+
+    // 抽屉关闭时从 Tab 顺序中移除；打开时聚焦关闭按钮，关闭后还原触发按钮焦点。
+    useLayoutEffect(() => {
+        const drawer = drawerRef.current
+        if (drawer) drawer.inert = !isOpen
+        const appRoot = document.getElementById('root')
+
+        if (isOpen) {
+            if (appRoot) {
+                previousRootInertRef.current = appRoot.inert
+                appRoot.inert = true
+            }
+            previouslyFocusedRef.current = document.activeElement instanceof HTMLElement
+                ? document.activeElement
+                : null
+            closeButtonRef.current?.focus()
+        } else if (previouslyFocusedRef.current) {
+            if (appRoot && previousRootInertRef.current !== null) {
+                appRoot.inert = previousRootInertRef.current
+                previousRootInertRef.current = null
+            }
+            menuButtonRef.current?.focus()
+            previouslyFocusedRef.current = null
+        }
+
+        return () => {
+            if (isOpen && appRoot && previousRootInertRef.current !== null) {
+                appRoot.inert = previousRootInertRef.current
+                previousRootInertRef.current = null
+            }
+        }
+    }, [isOpen, mounted])
+
+    // Escape 关闭抽屉，并将 Tab 键限制在抽屉内容中。
+    useEffect(() => {
+        if (!isOpen) return
+
+        const handleDrawerKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                event.preventDefault()
+                setIsOpen(false)
+                return
+            }
+
+            if (event.key !== 'Tab' || !drawerRef.current) return
+            const focusableItems = drawerRef.current.querySelectorAll<HTMLElement>(
+                'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+            const firstItem = focusableItems.item(0)
+            const lastItem = focusableItems.item(focusableItems.length - 1)
+
+            if (event.shiftKey && (document.activeElement === firstItem || !drawerRef.current.contains(document.activeElement))) {
+                event.preventDefault()
+                lastItem?.focus()
+            } else if (!event.shiftKey && (document.activeElement === lastItem || !drawerRef.current.contains(document.activeElement))) {
+                event.preventDefault()
+                firstItem?.focus()
+            }
+        }
+
+        document.addEventListener('keydown', handleDrawerKeyDown)
+        return () => document.removeEventListener('keydown', handleDrawerKeyDown)
+    }, [isOpen])
 
     // 打开抽屉时仅锁定底层滚动，避免触发全局模态状态自死锁与重绘
     useEffect(() => {
@@ -169,11 +237,13 @@ export default function Navigation() {
                     {/* 移动端 (< 768px): 左上角汉堡按钮 */}
                     <button
                         type="button"
+                        ref={menuButtonRef}
                         onClick={() => {
                             hapticFeedback('light')
                             setIsOpen(!isOpen)
                         }}
                         aria-label={isOpen ? '关闭导航菜单' : '打开导航菜单'}
+                        aria-controls="mobile-navigation-drawer"
                         aria-expanded={isOpen}
                         className={`fixed top-[calc(1rem+env(safe-area-inset-top))] left-4 z-50 md:hidden w-11 h-11 rounded-full glass-card border border-white/70 shadow-md flex items-center justify-center text-slate-700 active:scale-90 transition-all ${
                             isModalOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
@@ -193,7 +263,11 @@ export default function Navigation() {
 
                     {/* 移动端 (< 768px): 莫兰迪精简抽屉面板 (纯色莫兰迪温润背景 + 独立GPU合成层 will-change-transform，0模糊开销，120fps丝滑) */}
                     <aside
+                        ref={drawerRef}
+                        id="mobile-navigation-drawer"
+                        role="dialog"
                         aria-label="移动端侧边导航"
+                        aria-modal={isOpen}
                         aria-hidden={!isOpen}
                         style={{
                             transform: isOpen ? 'translate3d(0, 0, 0)' : 'translate3d(-100%, 0, 0)',
@@ -216,6 +290,7 @@ export default function Navigation() {
                             </div>
                             <button
                                 type="button"
+                                ref={closeButtonRef}
                                 onClick={() => {
                                     hapticFeedback('light')
                                     setIsOpen(false)

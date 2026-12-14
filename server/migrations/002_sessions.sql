@@ -38,25 +38,50 @@ BEGIN
 END;
 $$;
 
--- 可选：迁移现有 users.token 到 sessions 表（如有数据）
--- 注意：旧 token 未使用 SHA-256 哈希，迁移后保持原样但标记为已迁移
--- 后续可通过登录自动刷新为新方案
+-- 可选：迁移旧版 users.token 到 sessions 表（仅旧库保留这两列时）
+-- 新版 001_init.sql 不创建旧字段，因此先检查列是否存在，再动态执行 SQL。
+-- PostgreSQL 17 的 sha256(bytea) 与应用端 SHA-256(token UTF-8) 的格式一致。
 DO $$
-DECLARE
-  user_record RECORD;
 BEGIN
-  FOR user_record IN
-    SELECT id, token, token_expires FROM users
-    WHERE token IS NOT NULL AND token_expires > NOW()
-  LOOP
-    -- 插入旧 token 到 sessions 表（token_hash 存储原始 token，兼容旧会话）
-    INSERT INTO sessions (user_id, token_hash, csrf_token, expires_at)
-    VALUES (
-      user_record.id,
-      user_record.token,
-      'migrated',
-      user_record.token_expires
-    )
-    ON CONFLICT DO NOTHING;
-  END LOOP;
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = current_schema()
+      AND table_name = 'users'
+      AND column_name = 'token'
+  ) AND EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = current_schema()
+      AND table_name = 'users'
+      AND column_name = 'token_expires'
+  ) THEN
+    EXECUTE $migration$
+      UPDATE sessions AS s
+      SET token_hash = encode(sha256(convert_to(u.token, 'UTF8')), 'hex')
+      FROM users AS u
+      WHERE s.user_id = u.id
+        AND s.token_hash = u.token
+        AND u.token IS NOT NULL
+        AND u.token_expires > NOW();
+
+      INSERT INTO sessions (user_id, token_hash, csrf_token, expires_at)
+      SELECT u.id, encode(sha256(convert_to(u.token, 'UTF8')), 'hex'), 'migrated', u.token_expires
+      FROM users AS u
+      WHERE u.token IS NOT NULL
+        AND u.token_expires > NOW()
+        AND NOT EXISTS (
+          SELECT 1
+          FROM sessions AS s
+          WHERE s.user_id = u.id
+            AND s.token_hash = encode(sha256(convert_to(u.token, 'UTF8')), 'hex')
+        )
+    $migration$;
+  END IF;
 END $$;
+
+-- 修复早期 002 曾以明文写入 token_hash 的仍有效迁移会话。
+-- 仅处理带有旧迁移标记且尚非 SHA-256 小写十六进制格式的值；重跑时结果已符合格式。
+UPDATE sessions
+SET token_hash = encode(sha256(convert_to(token_hash, 'UTF8')), 'hex')
+WHERE expires_at > NOW()
+  AND csrf_token = 'migrated'
+  AND token_hash !~ '^[0-9a-f]{64}$';

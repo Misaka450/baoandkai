@@ -40,6 +40,16 @@ const prefetchRoutes: Record<string, () => Promise<any>> = {
  * 使用 requestIdleCallback 避免阻塞主线程
  */
 function prefetchCommonRoutes() {
+  const connection = (navigator as Navigator & {
+    connection?: { saveData?: boolean; effectiveType?: string }
+  }).connection
+  const slowConnections = new Set(['slow-2g', '2g'])
+
+  // 不支持 Network Information API 时不做空闲预取，避免在未知或计量网络上额外下载页面。
+  if (!connection || connection.saveData || slowConnections.has(connection.effectiveType || '')) {
+    return
+  }
+
   const prefetch = () => {
     Object.values(prefetchRoutes).forEach(loader => {
       loader().catch(() => {})
