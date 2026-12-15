@@ -61,7 +61,7 @@ export default function MemoryLane({ checkins }: MemoryLaneProps) {
                             </div>
                             <div>
                                 <h3 className="text-lg font-black text-slate-800">那年今日</h3>
-                                <p className="text-xs text-slate-400 font-bold uppercase">On This Day</p>
+                                <p className="text-xs text-slate-500 font-bold uppercase">On This Day</p>
                             </div>
                         </div>
 
@@ -83,7 +83,7 @@ export default function MemoryLane({ checkins }: MemoryLaneProps) {
                                 <h4 className="font-black text-slate-800 mb-2 line-clamp-2 group-hover:text-primary transition-colors">
                                     {memoryToday.title}
                                 </h4>
-                                <div className="flex items-center gap-2 text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">
+                                <div className="flex items-center gap-2 text-slate-500 text-xs font-bold uppercase tracking-widest mb-2">
                                     <Icon name="location_on" size={12} className="text-primary/40" />
                                     <span className="line-clamp-1">
                                         {memoryToday.province}
@@ -119,7 +119,7 @@ export default function MemoryLane({ checkins }: MemoryLaneProps) {
                             </div>
                             <div>
                                 <h3 className="text-lg font-black text-slate-800">随机回忆</h3>
-                                <p className="text-xs text-slate-400 font-bold uppercase">Random Memory</p>
+                                <p className="text-xs text-slate-500 font-bold uppercase">Random Memory</p>
                             </div>
                         </div>
 
@@ -141,7 +141,7 @@ export default function MemoryLane({ checkins }: MemoryLaneProps) {
                                 <h4 className="font-black text-slate-800 mb-2 line-clamp-2 group-hover:text-primary transition-colors">
                                     {randomMemory.title}
                                 </h4>
-                                <div className="flex items-center gap-2 text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">
+                                <div className="flex items-center gap-2 text-slate-500 text-xs font-bold uppercase tracking-widest mb-2">
                                     <Icon name="location_on" size={12} className="text-primary/40" />
                                     <span className="line-clamp-1">
                                         {randomMemory.province}
@@ -187,12 +187,12 @@ export default function MemoryLane({ checkins }: MemoryLaneProps) {
                                     </div>
                                     <div>
                                         <h2 className="text-xl font-black text-slate-800">美好回忆</h2>
-                                        <p className="text-slate-400 text-xs font-bold uppercase">Precious Memory</p>
+                                        <p className="text-slate-500 text-xs font-bold uppercase">Precious Memory</p>
                                     </div>
                                 </div>
                                 <button
                                     onClick={() => setShowMemory(false)}
-                                    className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-200 transition-all"
+                                    className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:text-slate-600 hover:bg-slate-200 transition-all"
                                 >
                                     <Icon name="close" size={20} />
                                 </button>
@@ -216,14 +216,14 @@ export default function MemoryLane({ checkins }: MemoryLaneProps) {
                                 </h3>
 
                                 <div className="flex items-center gap-4 mb-4">
-                                    <div className="flex items-center gap-2 text-slate-400 text-sm font-bold uppercase tracking-widest">
+                                    <div className="flex items-center gap-2 text-slate-500 text-sm font-bold uppercase tracking-widest">
                                         <Icon name="location_on" size={16} className="text-primary/40" />
                                         <span>
                                             {currentMemory.province}
                                             {currentMemory.city ? ` · ${currentMemory.city}` : ''}
                                         </span>
                                     </div>
-                                    <div className="flex items-center gap-2 text-slate-400 text-sm font-bold uppercase tracking-widest">
+                                    <div className="flex items-center gap-2 text-slate-500 text-sm font-bold uppercase tracking-widest">
                                         <Icon name="event" size={16} className="text-primary/40" />
                                         <span>{formatDate(currentMemory.date)}</span>
                                     </div>
@@ -238,7 +238,7 @@ export default function MemoryLane({ checkins }: MemoryLaneProps) {
                                 {/* 更多照片 */}
                                 {currentMemory.images && currentMemory.images.length > 1 && (
                                     <div>
-                                        <h4 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-3">
+                                        <h4 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-3">
                                             更多照片 ({currentMemory.images.length - 1})
                                         </h4>
                                         <div className="grid grid-cols-3 gap-3">

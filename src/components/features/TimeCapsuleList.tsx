@@ -63,9 +63,9 @@ export default function TimeCapsuleList({
             <span>💌</span>
             <span>写给未来的信箱</span>
           </h3>
-          <p className="text-xs text-slate-400 mt-0.5">封存当下的心动与秘密，在未来的某一天拆封重温</p>
+          <p className="text-xs text-slate-500 mt-0.5">封存当下的心动与秘密，在未来的某一天拆封重温</p>
         </div>
-        <div className="text-xs font-bold text-slate-400 bg-white/70 px-3 py-1 rounded-full border border-stone-200/60 shadow-xs">
+        <div className="text-xs font-bold text-slate-500 bg-white/70 px-3 py-1 rounded-full border border-stone-200/60 shadow-xs">
           共 {capsules.length} 颗胶囊
         </div>
       </div>
@@ -73,7 +73,7 @@ export default function TimeCapsuleList({
       {isLoading ? (
         <div className="text-center py-16">
           <div className="w-9 h-9 border-3 border-primary/20 border-t-primary rounded-full animate-spin mx-auto mb-3"></div>
-          <p className="text-slate-400 text-xs font-medium">正在开启时光信箱...</p>
+          <p className="text-slate-500 text-xs font-medium">正在开启时光信箱...</p>
         </div>
       ) : capsules.length === 0 ? (
         <div className="text-center py-16 bg-[#FAF7F2]/60 rounded-3xl border border-dashed border-stone-300/80 p-8">
@@ -81,7 +81,7 @@ export default function TimeCapsuleList({
             <Icon name="mark_email_unread" size={30} />
           </div>
           <h4 className="text-base font-bold text-slate-700 mb-1">信箱里空空如也</h4>
-          <p className="text-slate-400 text-xs max-w-sm mx-auto leading-relaxed">
+          <p className="text-slate-500 text-xs max-w-sm mx-auto leading-relaxed">
             前往后台创建一颗时光胶囊，写下一段寄给未来的私密告白吧
           </p>
         </div>
@@ -113,7 +113,7 @@ export default function TimeCapsuleList({
                     <span className="text-xs px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider bg-white border border-stone-200/70 text-stone-500 shadow-2xs">
                       {isUnlocked ? '✨ 已解锁' : '🔒 封存中'}
                     </span>
-                    <span className="text-[11px] font-mono text-slate-400">
+                    <span className="text-[12px] font-mono text-slate-500">
                       创建于 {formatDate(capsule.createdAt, 'short')}
                     </span>
                   </div>
@@ -131,7 +131,7 @@ export default function TimeCapsuleList({
                           setDeleteConfirmId(capsule.id)
                         }
                       }}
-                      className="w-8 h-8 rounded-full text-stone-400 md:text-stone-300 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition-all opacity-100 md:opacity-0 md:group-hover:opacity-100"
+                      className="w-8 h-8 rounded-full text-stone-500 md:text-stone-300 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition-all opacity-100 md:opacity-0 md:group-hover:opacity-100"
                       title="删除胶囊"
                       aria-label="删除胶囊"
                     >
@@ -145,7 +145,7 @@ export default function TimeCapsuleList({
                   {/* 立体拟物火漆印章 (Wax Seal) */}
                   <div className="relative flex-shrink-0">
                     <div
-                      className={`w-14 h-14 rounded-full flex flex-col items-center justify-center border-2 shadow-lg transition-transform duration-300 group-hover:scale-105 ${
+                      className={`w-14 h-14 rounded-full flex flex-col items-center justify-center border-2 shadow-lg transition-transform duration-300 ${
                         isUnlocked
                           ? 'bg-gradient-to-br from-rose-500 via-rose-600 to-rose-700 border-rose-300/80 text-white shadow-rose-600/30 ring-4 ring-rose-100'
                           : 'bg-gradient-to-br from-stone-600 via-stone-700 to-stone-800 border-stone-500/80 text-stone-200 shadow-stone-800/25 ring-4 ring-stone-100'
@@ -183,7 +183,7 @@ export default function TimeCapsuleList({
                     <p className={`text-xs mt-1 font-medium ${isUnlocked ? 'text-rose-500 font-bold' : 'text-slate-500'}`}>
                       {isUnlocked ? '火漆封印已解开，点击立即拆信 ✨' : getTimeRemaining(capsule.unlockDate)}
                     </p>
-                    <div className="flex items-center gap-1.5 text-[11px] text-slate-400 mt-1 font-mono">
+                    <div className="flex items-center gap-1.5 text-[12px] text-slate-500 mt-1 font-mono">
                       <span>解锁日期:</span>
                       <span className="font-semibold text-slate-600">{formatDate(capsule.unlockDate, 'short')}</span>
                     </div>
@@ -195,7 +195,7 @@ export default function TimeCapsuleList({
                   <motion.div
                     initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="mt-3 p-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-[11px] font-medium text-amber-800 flex items-center gap-2"
+                    className="mt-3 p-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-[12px] font-medium text-amber-800 flex items-center gap-2"
                   >
                     <span>⏳</span>
                     <span>这是一封写给未来的信，时间还未到，请静待岁月的惊喜开启哦！</span>

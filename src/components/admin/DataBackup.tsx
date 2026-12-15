@@ -269,7 +269,7 @@ const DataBackup = () => {
                     </div>
                 </label>
             </div>
-            <p className="text-[10px] text-slate-400 mt-3 text-center">
+            <p className="text-[12px] text-slate-500 mt-3 text-center">
                 支持全量导出与单事务覆盖/合并导入，自动版本校验
             </p>
             <AdminModal

@@ -156,7 +156,7 @@ function MetricCard({ icon, label, value, sub, gradient }: {
             <div>
                 <div className="text-2xl font-black leading-tight">{value}</div>
                 <div className="text-white/80 text-xs font-medium">{label}</div>
-                {sub && <div className="text-white/50 text-[10px] mt-0.5">{sub}</div>}
+                {sub && <div className="text-white/50 text-[12px] mt-0.5">{sub}</div>}
             </div>
         </div>
     )
@@ -199,7 +199,7 @@ function ActivityChart({ data }: { data: Record<string, { timeline: number; food
                         <div key={month} className="flex-1 flex flex-col items-center gap-1 min-w-0 group relative">
                             {/* 悬浮提示 */}
                             <div
-                                className="absolute -top-16 left-1/2 -translate-x-1/2 text-white text-[10px] px-2 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 pointer-events-none"
+                                className="absolute -top-16 left-1/2 -translate-x-1/2 text-white text-[12px] px-2 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 pointer-events-none"
                                 style={{ backgroundColor: '#4A4E69' }}
                             >
                                 {formatMonth(month)}: {d.total}条
@@ -211,7 +211,7 @@ function ActivityChart({ data }: { data: Record<string, { timeline: number; food
                                 {timelineH > 0 && <div className="w-full rounded-b-sm" style={{ height: `${timelineH}%`, backgroundColor: '#FFB344' }}></div>}
                             </div>
 
-                            <span className="text-[10px] text-secondary truncate w-full text-center">{formatMonth(month)}</span>
+                            <span className="text-[12px] text-secondary truncate w-full text-center">{formatMonth(month)}</span>
                         </div>
                     )
                 })}

@@ -50,7 +50,7 @@ const Login: React.FC = () => {
 
                 <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-gray-400 uppercase tracking-widest ml-1 text-slate-400">用户名</label>
+                        <label className="text-xs font-bold text-gray-400 uppercase tracking-widest ml-1 text-slate-500">用户名</label>
                         <div className="relative">
                             <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300">
                                 <Icon name="person" size={20} />
@@ -68,7 +68,7 @@ const Login: React.FC = () => {
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-bold text-gray-400 uppercase tracking-widest ml-1 text-slate-400">密码</label>
+                        <label className="text-xs font-bold text-gray-400 uppercase tracking-widest ml-1 text-slate-500">密码</label>
                         <div className="relative">
                             <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300">
                                 <Icon name="lock" size={20} />

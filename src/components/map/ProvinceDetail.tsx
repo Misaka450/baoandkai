@@ -148,7 +148,7 @@ export default function ProvinceDetail({ province, cityPaths, checkins, onBack, 
                 </div>
                 <div className="text-right">
                     <h3 className="text-2xl font-black text-slate-800">{province.name}</h3>
-                    <p className="text-[10px] font-bold text-primary uppercase tracking-widest">
+                    <p className="text-[12px] font-bold text-primary uppercase tracking-widest">
                         {checkins.length} 个打卡 · {checkedCities.size} 个城市
                     </p>
                 </div>
@@ -203,7 +203,7 @@ export default function ProvinceDetail({ province, cityPaths, checkins, onBack, 
             {/* 该省份的打卡列表 */}
             {checkins.length > 0 && (
                 <div className="mt-8">
-                    <h4 className="text-sm font-black text-slate-400 uppercase tracking-widest mb-4">打卡记录</h4>
+                    <h4 className="text-sm font-black text-slate-500 uppercase tracking-widest mb-4">打卡记录</h4>
                     <div className="space-y-3">
                         {checkins.map((checkin, idx) => (
                             <motion.div
@@ -229,7 +229,7 @@ export default function ProvinceDetail({ province, cityPaths, checkins, onBack, 
                                 )}
                                 <div className="flex-1 min-w-0">
                                     <p className="font-bold text-slate-700 truncate">{checkin.title}</p>
-                                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                                    <p className="text-[12px] font-bold text-slate-500 uppercase tracking-widest">
                                         {checkin.city && `${checkin.city} · `}{checkin.date}
                                     </p>
                                 </div>

@@ -61,7 +61,7 @@ export default function TravelStats({ checkins, onProvinceClick }: TravelStatsPr
                         <div className="w-9 h-9 rounded-xl bg-[#FFEDF3] flex items-center justify-center">
                             <Icon name="map" size={18} className="text-[#FF8BB1]" />
                         </div>
-                        <span className="text-sm font-bold text-slate-400">省份</span>
+                        <span className="text-sm font-bold text-slate-500">省份</span>
                     </div>
                     <div className="text-3xl font-black text-slate-800">{stats.totalProvinces}</div>
                 </motion.div>
@@ -74,7 +74,7 @@ export default function TravelStats({ checkins, onProvinceClick }: TravelStatsPr
                         <div className="w-9 h-9 rounded-xl bg-[#EBF7FF] flex items-center justify-center">
                             <Icon name="location_on" size={18} className="text-[#6BBFFF]" />
                         </div>
-                        <span className="text-sm font-bold text-slate-400">城市</span>
+                        <span className="text-sm font-bold text-slate-500">城市</span>
                     </div>
                     <div className="text-3xl font-black text-slate-800">{stats.totalCities}</div>
                 </motion.div>
@@ -107,7 +107,7 @@ export default function TravelStats({ checkins, onProvinceClick }: TravelStatsPr
                                     idx === 0 ? 'bg-yellow-100 text-yellow-700' :
                                     idx === 1 ? 'bg-gray-100 text-gray-700' :
                                     idx === 2 ? 'bg-orange-100 text-orange-700' :
-                                    'bg-slate-50 text-slate-400'
+                                    'bg-slate-50 text-slate-500'
                                 }`}>
                                     {idx + 1}
                                 </div>
@@ -116,7 +116,7 @@ export default function TravelStats({ checkins, onProvinceClick }: TravelStatsPr
                                         <span className="text-sm font-bold text-slate-700 group-hover:text-primary transition-colors">
                                             {province}
                                         </span>
-                                        <span className="text-xs font-bold text-slate-400">{count}次 · {percentage}%</span>
+                                        <span className="text-xs font-bold text-slate-500">{count}次 · {percentage}%</span>
                                     </div>
                                     <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
                                         <motion.div
@@ -160,7 +160,7 @@ export default function TravelStats({ checkins, onProvinceClick }: TravelStatsPr
                                     idx === 0 ? 'bg-yellow-100 text-yellow-700' :
                                     idx === 1 ? 'bg-gray-100 text-gray-700' :
                                     idx === 2 ? 'bg-orange-100 text-orange-700' :
-                                    'bg-slate-50 text-slate-400'
+                                    'bg-slate-50 text-slate-500'
                                 }`}>
                                     {idx + 1}
                                 </div>
@@ -168,9 +168,9 @@ export default function TravelStats({ checkins, onProvinceClick }: TravelStatsPr
                                     <div className="flex items-center justify-between mb-1">
                                         <div>
                                             <span className="text-sm font-bold text-slate-700">{city}</span>
-                                            <span className="text-xs text-slate-400 ml-2">{data.province}</span>
+                                            <span className="text-xs text-slate-500 ml-2">{data.province}</span>
                                         </div>
-                                        <span className="text-xs font-bold text-slate-400">{data.count}次 · {percentage}%</span>
+                                        <span className="text-xs font-bold text-slate-500">{data.count}次 · {percentage}%</span>
                                     </div>
                                     <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
                                         <motion.div

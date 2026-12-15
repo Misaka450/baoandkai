@@ -131,7 +131,7 @@ export default function Timeline() {
       <main className="max-w-6xl mx-auto px-3.5 md:px-6 pb-20 md:pb-32 pt-[calc(4.25rem+env(safe-area-inset-top,0px))] sm:pt-28 md:pt-40 relative">
         <header className="text-center mb-4 sm:mb-8 md:mb-16 animate-fade-in">
           <h1 className="text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-gradient tracking-tight mb-1 sm:mb-1.5 md:mb-6">时光长廊</h1>
-          <p className="hidden sm:block text-slate-400 font-bold text-[10px] sm:text-xs md:text-sm uppercase tracking-widest leading-relaxed mb-3 sm:mb-4 md:mb-8">
+          <p className="hidden sm:block text-slate-500 font-bold text-[12px] sm:text-xs md:text-sm uppercase tracking-widest leading-relaxed mb-3 sm:mb-4 md:mb-8">
             Beautiful moments frozen in time
           </p>
 
@@ -143,7 +143,7 @@ export default function Timeline() {
                   setSelectedYear(null)
                   setCurrentPage(1)
                 }}
-                className={`flex-shrink-0 px-2.5 py-1 sm:px-3.5 sm:py-1.5 md:px-5 md:py-2 rounded-xl md:rounded-2xl text-[10px] sm:text-[11px] md:text-xs font-black uppercase tracking-wider transition-all active:scale-95 ${
+                className={`flex-shrink-0 px-2.5 py-1 sm:px-3.5 sm:py-1.5 md:px-5 md:py-2 rounded-xl md:rounded-2xl text-[12px] sm:text-[12px] md:text-xs font-black uppercase tracking-wider transition-all active:scale-95 ${
                   selectedYear === null
                     ? 'bg-primary text-white shadow-md shadow-primary/20'
                     : 'bg-white/80 text-slate-500 hover:bg-white hover:text-slate-700 border border-slate-100'
@@ -158,7 +158,7 @@ export default function Timeline() {
                     setSelectedYear(year)
                     setCurrentPage(1)
                   }}
-                  className={`flex-shrink-0 px-2.5 py-1 sm:px-3.5 sm:py-1.5 md:px-5 md:py-2 rounded-xl md:rounded-2xl text-[10px] sm:text-[11px] md:text-xs font-black uppercase tracking-wider transition-all active:scale-95 ${
+                  className={`flex-shrink-0 px-2.5 py-1 sm:px-3.5 sm:py-1.5 md:px-5 md:py-2 rounded-xl md:rounded-2xl text-[12px] sm:text-[12px] md:text-xs font-black uppercase tracking-wider transition-all active:scale-95 ${
                     selectedYear === year
                       ? 'bg-primary text-white shadow-lg shadow-primary/20'
                       : 'bg-white/80 text-slate-500 hover:bg-white hover:text-slate-700 border border-slate-100'
@@ -179,10 +179,10 @@ export default function Timeline() {
                   setFilter(cat)
                   setCurrentPage(1)
                 }}
-                className={`flex-shrink-0 px-2.5 py-1 sm:px-3.5 sm:py-1.5 md:px-6 md:py-2.5 rounded-lg sm:rounded-xl md:rounded-2xl text-[9px] sm:text-[10px] font-black uppercase tracking-wider md:tracking-widest transition-all active:scale-95 ${
+                className={`flex-shrink-0 px-2.5 py-1 sm:px-3.5 sm:py-1.5 md:px-6 md:py-2.5 rounded-lg sm:rounded-xl md:rounded-2xl text-[12px] sm:text-[12px] font-black uppercase tracking-wider md:tracking-widest transition-all active:scale-95 ${
                   filter === cat
                     ? 'bg-slate-900 text-white shadow-xl shadow-slate-200'
-                    : 'text-slate-400 hover:text-slate-600'
+                    : 'text-slate-500 hover:text-slate-600'
                   }`}
               >
                 {cat === 'all' ? '全部' : cat}
@@ -200,7 +200,7 @@ export default function Timeline() {
               </div>
               <div>
                 <h3 className="text-sm sm:text-lg font-black text-slate-800">里程碑时刻</h3>
-                <p className="text-[10px] sm:text-xs text-slate-400 font-medium">见证我们最重要的瞬间</p>
+                <p className="text-[12px] sm:text-xs text-slate-500 font-medium">见证我们最重要的瞬间</p>
               </div>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
@@ -221,8 +221,8 @@ export default function Timeline() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
                   <div className="absolute bottom-0 left-0 right-0 p-2.5 sm:p-4">
-                    <p className="text-white text-[11px] sm:text-xs font-black truncate">{event.title}</p>
-                    <p className="text-white/70 text-[9px] sm:text-[10px] font-medium">{event.date}</p>
+                    <p className="text-white text-[12px] sm:text-xs font-black truncate">{event.title}</p>
+                    <p className="text-white/70 text-[12px] sm:text-[12px] font-medium">{event.date}</p>
                   </div>
                   <div className="absolute top-2 right-2 sm:top-3 sm:right-3">
                     <Icon name="star" size={14} className="text-amber-400 fill-current drop-shadow-lg sm:w-4 sm:h-4" />
@@ -239,7 +239,7 @@ export default function Timeline() {
             <div className="w-24 h-24 rounded-full bg-slate-50 flex items-center justify-center mx-auto mb-6">
               <Icon name="schedule" size={48} className="text-slate-200" />
             </div>
-            <h3 className="text-2xl font-black text-slate-400 mb-3">
+            <h3 className="text-2xl font-black text-slate-500 mb-3">
               {selectedYear ? `${selectedYear}年还没有记录` : '还没有时光轴记录'}
             </h3>
             <p className="text-slate-300 text-sm max-w-md mx-auto">
@@ -284,7 +284,7 @@ export default function Timeline() {
                         </div>
                       ) : (
                         <div className="w-6 h-6 rounded-full bg-white border border-slate-200/80 flex items-center justify-center shadow-sm ring-2 ring-white">
-                          <Icon name={config.icon} size={11} className="text-slate-400" />
+                          <Icon name={config.icon} size={11} className="text-slate-500" />
                         </div>
                       )}
                     </div>
@@ -303,10 +303,10 @@ export default function Timeline() {
                           <div className="flex-1 min-w-0">
                             {/* 顶部徽章行 */}
                             <div className="flex items-center gap-1.5 md:gap-3 mb-1.5 md:mb-6 flex-wrap">
-                              <span className="premium-badge text-[9px] sm:text-[10px] px-2 py-0.5 sm:px-3 sm:py-1">
+                              <span className="premium-badge text-[12px] sm:text-[12px] px-2 py-0.5 sm:px-3 sm:py-1">
                                 {event.date ? formatDate(event.date, 'short') : 'SOMEDAY'}
                               </span>
-                              <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-slate-900 text-white">
+                              <span className="text-[12px] sm:text-[12px] font-black uppercase tracking-wider sm:tracking-widest px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-slate-900 text-white">
                                 {event.category}
                               </span>
                             </div>
@@ -325,9 +325,9 @@ export default function Timeline() {
 
                             {/* 地点元数据 */}
                             {event.location && (
-                              <div className="flex items-center gap-1.5 md:gap-2 text-slate-400 group-hover:text-primary transition-colors">
+                              <div className="flex items-center gap-1.5 md:gap-2 text-slate-500 group-hover:text-primary transition-colors">
                                 <Icon name="location_on" size={12} className="text-primary/40 sm:w-3.5 sm:h-3.5" />
-                                <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest truncate">{event.location}</span>
+                                <span className="text-[12px] sm:text-[12px] font-black uppercase tracking-wider sm:tracking-widest truncate">{event.location}</span>
                               </div>
                             )}
                           </div>
@@ -348,7 +348,7 @@ export default function Timeline() {
                                 src={getThumbnailUrl(event.images![0] || '', 200)}
                               />
                               {event.images!.length > 1 && (
-                                <div className="absolute bottom-1 right-1 bg-black/60 text-white text-[8px] sm:text-[9px] font-black px-1.5 py-0.5 rounded-full backdrop-blur-xs">
+                                <div className="absolute bottom-1 right-1 bg-black/60 text-white text-[8px] sm:text-[12px] font-black px-1.5 py-0.5 rounded-full backdrop-blur-xs">
                                   +{event.images!.length - 1}
                                 </div>
                               )}
@@ -366,7 +366,7 @@ export default function Timeline() {
                         </div>
                       ) : (
                         <div className={`w-8 h-8 rounded-full flex items-center justify-center bg-slate-50 border border-slate-100 shadow-inner`}>
-                          <Icon name={config.icon} size={14} className="text-slate-400" />
+                          <Icon name={config.icon} size={14} className="text-slate-500" />
                         </div>
                       )}
                     </div>
@@ -388,7 +388,7 @@ export default function Timeline() {
                             src={getThumbnailUrl(event.images![0] || '', 800)}
                           />
                           {event.images!.length > 1 && (
-                            <div className="absolute bottom-4 right-4 bg-black/50 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-2xl backdrop-blur-md">
+                            <div className="absolute bottom-4 right-4 bg-black/50 text-white text-[12px] font-black uppercase tracking-widest px-3 py-1.5 rounded-2xl backdrop-blur-md">
                               +{event.images!.length - 1} MORE
                             </div>
                           )}
@@ -408,7 +408,7 @@ export default function Timeline() {
                   <button
                     onClick={() => handlePageChange(currentPage - 1)}
                     disabled={currentPage === 1}
-                    className="w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-400 hover:text-primary disabled:opacity-30 transition-all hover:scale-105 md:hover:scale-110 active:scale-95"
+                    className="w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-500 hover:text-primary disabled:opacity-30 transition-all hover:scale-105 md:hover:scale-110 active:scale-95"
                   >
                     <Icon name="chevron_left" size={18} className="md:w-6 md:h-6" />
                   </button>
@@ -427,7 +427,7 @@ export default function Timeline() {
                   <button
                     onClick={() => handlePageChange(currentPage + 1)}
                     disabled={currentPage === totalPages}
-                    className="w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-400 hover:text-primary disabled:opacity-30 transition-all hover:scale-105 md:hover:scale-110 active:scale-95"
+                    className="w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-500 hover:text-primary disabled:opacity-30 transition-all hover:scale-105 md:hover:scale-110 active:scale-95"
                   >
                     <Icon name="chevron_right" size={18} className="md:w-6 md:h-6" />
                   </button>

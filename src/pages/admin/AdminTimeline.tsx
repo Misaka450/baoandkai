@@ -211,7 +211,7 @@ const AdminTimeline = () => {
             <header className="premium-glass -mx-2 md:-mx-4 px-3 md:px-6 py-3 md:py-5 mb-2 md:mb-6 flex items-center justify-between backdrop-blur-xl rounded-2xl md:rounded-3xl">
                 <div>
                     <h1 className="text-lg md:text-2xl font-black text-slate-800 tracking-tight">时间轴管理<span className="text-primary tracking-tighter ml-1">TIMELINE</span></h1>
-                    <p className="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase tracking-widest">共记录了 {events.length} 个珍贵时刻</p>
+                    <p className="text-[12px] md:text-[12px] font-bold text-slate-500 uppercase tracking-widest">共记录了 {events.length} 个珍贵时刻</p>
                 </div>
                 <button
                     onClick={() => {
@@ -329,14 +329,14 @@ const AdminTimeline = () => {
                                 {uploading ? (
                                     <div className="flex flex-col items-center">
                                         <div className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent mb-1"></div>
-                                        <span className="text-[10px] font-bold text-primary">上传中...</span>
+                                        <span className="text-[12px] font-bold text-primary">上传中...</span>
                                     </div>
                                 ) : (
                                     <>
                                         <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all">
                                             <Icon name="add_photo_alternate" size={24} />
                                         </div>
-                                        <span className="text-xs font-bold text-slate-400 mt-2">上传照片</span>
+                                        <span className="text-xs font-bold text-slate-500 mt-2">上传照片</span>
                                     </>
                                 )}
                                 <input
@@ -377,7 +377,7 @@ const AdminTimeline = () => {
                 {events.length === 0 ? (
                     <div className="text-center py-16 bg-white/60 rounded-3xl border border-stone-200/60">
                         <Icon name="auto_awesome" size={48} className="mx-auto mb-4 text-primary/30 animate-float" />
-                        <p className="text-slate-400 font-bold text-sm">我们的故事，正等待被书写...</p>
+                        <p className="text-slate-500 font-bold text-sm">我们的故事，正等待被书写...</p>
                     </div>
                 ) : (
                     events.map((event, index) => (
@@ -386,14 +386,14 @@ const AdminTimeline = () => {
                                 {/* 顶部状态栏：分类、日期、地点、操作按钮 */}
                                 <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-stone-100">
                                     <div className="flex items-center gap-2 flex-wrap min-w-0">
-                                        <span className="px-2 py-0.5 rounded-md bg-primary/10 text-primary text-[10px] md:text-xs font-bold">
+                                        <span className="px-2 py-0.5 rounded-md bg-primary/10 text-primary text-[12px] md:text-xs font-bold">
                                             {event.category}
                                         </span>
-                                        <span className="text-[11px] md:text-xs font-bold text-slate-400">
+                                        <span className="text-[12px] md:text-xs font-bold text-slate-500">
                                             {event.date}
                                         </span>
                                         {event.location && (
-                                            <span className="text-[11px] md:text-xs text-slate-400 font-medium flex items-center gap-0.5 truncate max-w-[140px] sm:max-w-[200px]">
+                                            <span className="text-[12px] md:text-xs text-slate-500 font-medium flex items-center gap-0.5 truncate max-w-[140px] sm:max-w-[200px]">
                                                 <Icon name="location_on" size={12} className="text-primary/60 flex-shrink-0" />
                                                 <span className="truncate">{event.location}</span>
                                             </span>
@@ -437,7 +437,7 @@ const AdminTimeline = () => {
                                                 className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-300"
                                             />
                                             {event.images.length > 1 && (
-                                                <span className="absolute bottom-1 right-1 bg-black/60 backdrop-blur-xs text-white text-[9px] font-bold px-1.5 py-0.2 rounded-md">
+                                                <span className="absolute bottom-1 right-1 bg-black/60 backdrop-blur-xs text-white text-[12px] font-bold px-1.5 py-0.2 rounded-md">
                                                     +{event.images.length - 1}
                                                 </span>
                                             )}

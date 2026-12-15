@@ -69,7 +69,7 @@ export default function Admin() {
               </button>
               <div>
                 <h2 className="text-base sm:text-lg md:text-2xl font-black text-slate-800 leading-tight">早安，{user.username || '主人'} ✨</h2>
-                <p className="text-slate-400 text-[11px] md:text-sm hidden sm:block font-medium">今天也要给生活加点甜呀！</p>
+                <p className="text-slate-500 text-[12px] md:text-sm hidden sm:block font-medium">今天也要给生活加点甜呀！</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
@@ -138,7 +138,7 @@ function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
           </div>
           <div>
             <h1 className="font-bold text-base md:text-lg text-slate-800 leading-tight">包包和恺恺</h1>
-            <p className="text-[10px] text-primary font-bold uppercase tracking-widest">Sweet Admin</p>
+            <p className="text-[12px] text-primary font-bold uppercase tracking-widest">Sweet Admin</p>
           </div>
         </div>
         <button
@@ -148,7 +148,7 @@ function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
             onClose()
           }}
           aria-label="关闭管理菜单"
-          className="lg:hidden w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-stone-200/50 active:scale-90 transition-all"
+          className="lg:hidden w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-600 hover:bg-stone-200/50 active:scale-90 transition-all"
         >
           <Icon name="west" size={20} />
         </button>

@@ -551,7 +551,7 @@ export default function VinylPlayer() {
                     <h3 className="text-sm font-semibold text-stone-800 tracking-wide">
                       微型黑胶白噪音
                     </h3>
-                    <p className="text-[11px] text-stone-400 font-mono">Lo-Fi Ambient Space</p>
+                    <p className="text-[12px] text-stone-500 font-mono">Lo-Fi Ambient Space</p>
                   </div>
                 </div>
                 <button
@@ -591,12 +591,12 @@ export default function VinylPlayer() {
                     {activeTrackObj.title}
                   </span>
                   {timerRemainingSec !== null && isPlaying && (
-                    <span className="text-[10px] bg-primary/20 text-stone-700 px-1.5 py-0.5 rounded-full font-mono font-medium">
+                    <span className="text-[12px] bg-primary/20 text-stone-700 px-1.5 py-0.5 rounded-full font-mono font-medium">
                       ⏱ {formatRemainingTime(timerRemainingSec)}
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-stone-400 truncate mt-0.5">
+                <p className="text-[12px] text-stone-500 truncate mt-0.5">
                   {activeTrackObj.description}
                 </p>
               </div>
@@ -604,7 +604,7 @@ export default function VinylPlayer() {
 
             {/* Soundscape List */}
             <div className="space-y-1.5 mb-3.5">
-              <span className="text-[11px] font-medium text-stone-400 px-1">环境白噪音声景</span>
+              <span className="text-[12px] font-medium text-stone-500 px-1">环境白噪音声景</span>
               <div className="grid grid-cols-1 gap-1.5">
                 {TRACKS.map((t) => {
                   const isSelected = activeTrack === t.id
@@ -623,7 +623,7 @@ export default function VinylPlayer() {
                         <span className="text-base">{t.icon}</span>
                         <div>
                           <span className="block">{t.title}</span>
-                          <span className="block text-[10px] text-stone-400">{t.subtitle}</span>
+                          <span className="block text-[12px] text-stone-500">{t.subtitle}</span>
                         </div>
                       </div>
 
@@ -635,7 +635,7 @@ export default function VinylPlayer() {
                           <span className="w-1 bg-primary rounded-full animate-[pulse_0.4s_ease-in-out_infinite] h-4/5" />
                         </div>
                       ) : (
-                        <span className="text-[10px] text-stone-400">{isSelected ? '已选' : ''}</span>
+                        <span className="text-[12px] text-stone-500">{isSelected ? '已选' : ''}</span>
                       )}
                     </button>
                   )
@@ -686,7 +686,7 @@ export default function VinylPlayer() {
                 className="flex-1 h-1.5 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-primary"
                 aria-label="音量调节"
               />
-              <span className="text-[10px] text-stone-500 font-mono w-7 text-right">
+              <span className="text-[12px] text-stone-500 font-mono w-7 text-right">
                 {isMuted ? '0%' : `${Math.round(volume * 100)}%`}
               </span>
             </div>
@@ -700,7 +700,7 @@ export default function VinylPlayer() {
                     key={opt.value}
                     type="button"
                     onClick={() => setTimerMinutes(opt.value)}
-                    className={`min-h-[32px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-[10px] font-medium transition-all active:scale-95 ${
+                    className={`min-h-[32px] px-2.5 py-1.5 rounded-lg text-[12px] sm:text-[12px] font-medium transition-all active:scale-95 ${
                       timerMinutes === opt.value
                         ? 'bg-stone-800 text-white shadow-sm'
                         : 'bg-stone-100 hover:bg-stone-200 text-stone-600'
@@ -746,7 +746,7 @@ export default function VinylPlayer() {
           <div className="absolute -top-7 left-1 pointer-events-none flex space-x-1.5 items-end">
             <span className="text-morandi-pink text-xs animate-[bounce_1.4s_infinite]">🎵</span>
             <span className="text-secondary text-sm animate-[bounce_1.8s_infinite] -translate-y-1">🎶</span>
-            <span className="text-primary text-[10px] animate-[bounce_1.2s_infinite]">✨</span>
+            <span className="text-primary text-[12px] animate-[bounce_1.2s_infinite]">✨</span>
           </div>
         )}
 
@@ -774,7 +774,7 @@ export default function VinylPlayer() {
           >
             {/* Center Label (Morandi Soft Heart Motif) */}
             <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-rose-300 to-amber-200 flex items-center justify-center shadow-inner border border-stone-700/40">
-              <span className="text-[10px] leading-none select-none">
+              <span className="text-[12px] leading-none select-none">
                 {isPlaying ? '💖' : '🤍'}
               </span>
             </div>

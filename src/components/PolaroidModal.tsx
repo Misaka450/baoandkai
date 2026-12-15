@@ -408,7 +408,7 @@ export default function PolaroidModal({
                 <p className="font-bold text-stone-800 text-sm md:text-base tracking-tight truncate">
                   {caption || '记录属于我们的美好瞬间'}
                 </p>
-                <div className="flex items-center gap-1.5 mt-1 text-[11px] font-medium text-stone-500 truncate">
+                <div className="flex items-center gap-1.5 mt-1 text-[12px] font-medium text-stone-500 truncate">
                   {date && <span>{date}</span>}
                   {date && location && <span>·</span>}
                   {location && <span>{location}</span>}
@@ -423,7 +423,7 @@ export default function PolaroidModal({
               >
                 {/* Inner dashed ring */}
                 <div className="absolute inset-[2px] sm:inset-[3px] rounded-full border border-dashed border-rose-500/60 pointer-events-none" />
-                <span className="text-[7px] sm:text-[9px] font-black tracking-tighter leading-tight text-rose-700 line-clamp-1">
+                <span className="text-[7px] sm:text-[12px] font-black tracking-tighter leading-tight text-rose-700 line-clamp-1">
                   {coupleStampLabel}
                 </span>
                 <div className="w-6 sm:w-8 h-[0.5px] bg-rose-400/60 my-0.5" />
@@ -443,7 +443,7 @@ export default function PolaroidModal({
                 <span className="text-xl">📷</span>
                 <h3 className="text-xl font-black text-slate-800 tracking-tight">拍立得胶片定制</h3>
               </div>
-              <p className="text-xs text-slate-400">选择专属滤镜与题字，一键保存拍立得卡片</p>
+              <p className="text-xs text-slate-500">选择专属滤镜与题字，一键保存拍立得卡片</p>
             </div>
 
             {/* 1. Filter Selector Chips (5 Morandi Filters) */}
@@ -467,7 +467,7 @@ export default function PolaroidModal({
                     >
                       <span className={`w-2.5 h-2.5 rounded-full ${f.badgeColor} shrink-0`} />
                       <span className="truncate">{f.label}</span>
-                      <span className="text-[10px] opacity-75 truncate">{f.name}</span>
+                      <span className="text-[12px] opacity-75 truncate">{f.name}</span>
                     </button>
                   )
                 })}
@@ -523,7 +523,7 @@ export default function PolaroidModal({
                 <span className="text-sm">⏰</span>
                 <div>
                   <div className="text-xs font-bold text-slate-700">复古石英时间戳</div>
-                  <div className="text-[10px] text-slate-400">90年代胶片相机橘色微光日期</div>
+                  <div className="text-[12px] text-slate-500">90年代胶片相机橘色微光日期</div>
                 </div>
               </div>
               <button
@@ -558,7 +558,7 @@ export default function PolaroidModal({
                 </>
               )}
             </button>
-            <p className="text-center text-[10px] text-stone-400 mt-2">
+            <p className="text-center text-[12px] text-stone-500 mt-2">
               基于 HTML5 Canvas 高清 2x 导出为 PNG
             </p>
           </div>

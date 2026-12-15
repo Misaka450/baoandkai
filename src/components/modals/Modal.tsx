@@ -53,7 +53,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }) => {
                         type="button"
                         onClick={onClose}
                         aria-label="关闭弹窗"
-                        className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-xl bg-slate-50 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-all focus-visible:outline-2 focus-visible:outline-primary"
+                        className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-xl bg-slate-50 text-slate-500 hover:bg-slate-100 hover:text-slate-600 transition-all focus-visible:outline-2 focus-visible:outline-primary"
                     >
                         <Icon name="close" size={20} />
                     </button>

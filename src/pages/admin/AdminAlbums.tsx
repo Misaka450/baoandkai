@@ -332,7 +332,7 @@ const AdminAlbums = () => {
             <header className="premium-glass -mx-2 md:-mx-4 px-3 md:px-4 py-3 md:py-6 mb-4 md:mb-8 flex items-center justify-between backdrop-blur-xl rounded-2xl md:rounded-3xl">
                 <div>
                     <h1 className="text-lg md:text-2xl font-black text-slate-800 tracking-tight">相册管理<span className="text-primary tracking-tighter ml-1">GALLERY</span></h1>
-                    <p className="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase tracking-widest">Organize your precious moments</p>
+                    <p className="text-[12px] md:text-[12px] font-bold text-slate-500 uppercase tracking-widest">Organize your precious moments</p>
                 </div>
                 <button
                     onClick={() => { setEditingAlbum(null); setAlbumName(''); setAlbumDesc(''); setShowAlbumForm(true); }}
@@ -347,8 +347,8 @@ const AdminAlbums = () => {
                 {/* 左侧：相册列表 - 移动端支持下钻切页，桌面端始终展示 */}
                 <div className={`lg:col-span-4 space-y-4 ${mobileView === 'photos' ? 'hidden lg:block' : 'block'}`}>
                     <div className="flex items-center justify-between mb-4 ml-1">
-                        <h2 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">我们的相册 ({albums.length})</h2>
-                        <span className="text-[11px] text-primary font-bold lg:hidden">点击相册查看与编辑照片</span>
+                        <h2 className="text-xs font-black text-slate-500 uppercase tracking-[0.2em]">我们的相册 ({albums.length})</h2>
+                        <span className="text-[12px] text-primary font-bold lg:hidden">点击相册查看与编辑照片</span>
                     </div>
                     {albums.map((album) => (
                         <div
@@ -368,7 +368,7 @@ const AdminAlbums = () => {
                                 </div>
                                 <div className="flex-1 min-w-0">
                                     <h3 className="font-black text-slate-800 truncate tracking-tight text-sm md:text-base">{album.name}</h3>
-                                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">{album.photo_count || 0} 张照片</p>
+                                    <p className="text-[12px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">{album.photo_count || 0} 张照片</p>
                                 </div>
                                 <div className="flex items-center gap-1.5 flex-shrink-0">
                                     <button
@@ -381,14 +381,14 @@ const AdminAlbums = () => {
                                     </button>
                                     <button
                                         onClick={(e) => { e.stopPropagation(); setEditingAlbum(album); setAlbumName(album.name); setAlbumDesc(album.description); setShowAlbumForm(true); }}
-                                        className="w-8 h-8 rounded-lg bg-slate-50 text-slate-400 hover:bg-primary hover:text-white transition-all flex items-center justify-center"
+                                        className="w-8 h-8 rounded-lg bg-slate-50 text-slate-500 hover:bg-primary hover:text-white transition-all flex items-center justify-center"
                                         title="修改相册信息"
                                     >
                                         <Icon name="edit" size={16} />
                                     </button>
                                     <button
                                         onClick={(e) => { e.stopPropagation(); handleDeleteAlbum(album); }}
-                                        className="w-8 h-8 rounded-lg bg-slate-50 text-slate-400 hover:bg-red-500 hover:text-white transition-all flex items-center justify-center"
+                                        className="w-8 h-8 rounded-lg bg-slate-50 text-slate-500 hover:bg-red-500 hover:text-white transition-all flex items-center justify-center"
                                         title="删除相册"
                                     >
                                         <Icon name="delete" size={16} />
@@ -422,7 +422,7 @@ const AdminAlbums = () => {
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 md:mb-8">
                                 <div>
                                     <h2 className="text-xl md:text-3xl font-black text-slate-800 tracking-tight">{selectedAlbum.name}</h2>
-                                    <p className="text-slate-400 font-medium text-xs md:text-sm mt-1">{selectedAlbum.description || '暂无描述'}</p>
+                                    <p className="text-slate-500 font-medium text-xs md:text-sm mt-1">{selectedAlbum.description || '暂无描述'}</p>
                                 </div>
                                 <label className="px-5 py-2.5 md:px-8 md:py-4 bg-primary text-white rounded-xl md:rounded-2xl font-black shadow-lg md:shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 cursor-pointer transition-all flex items-center justify-center gap-2 text-xs md:text-base self-start sm:self-auto">
                                     <Icon name="upload" size={18} className="md:w-5 md:h-5" />
@@ -455,7 +455,7 @@ const AdminAlbums = () => {
                                                             <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="4" />
                                                             <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" strokeWidth="4" className="text-primary transition-all duration-300" strokeDasharray={`${upload.progress * 1.25} 125`} />
                                                         </svg>
-                                                        <span className="absolute text-[10px] font-black text-slate-900">{upload.progress}%</span>
+                                                        <span className="absolute text-[12px] font-black text-slate-900">{upload.progress}%</span>
                                                     </div>
                                                     <span className="text-[8px] font-black text-slate-900 bg-white/80 px-2 py-0.5 rounded-full">{upload.speed} KB/s</span>
                                                 </div>
@@ -470,7 +470,7 @@ const AdminAlbums = () => {
                                 {photos.length === 0 && uploadingFiles.length === 0 ? (
                                     <div className="col-span-full py-24 text-center glass-card border-dashed border-2 rounded-[3rem]">
                                         <Icon name="add_a_photo" size={48} className="mx-auto mb-4 text-slate-200" />
-                                        <p className="text-slate-400 font-bold">还没有照片，开始记录吧</p>
+                                        <p className="text-slate-500 font-bold">还没有照片，开始记录吧</p>
                                     </div>
                                 ) : (
                                     <AnimatePresence mode="popLayout">
@@ -558,7 +558,7 @@ const AdminAlbums = () => {
                                                         <p className="text-white text-xs font-bold truncate max-w-[70%] drop-shadow-sm">
                                                             {photo.caption || '点此命名...'}
                                                         </p>
-                                                        <span className="flex-shrink-0 text-white flex items-center gap-0.5 text-[10px] bg-white/20 hover:bg-white/30 px-1.5 py-0.5 rounded font-medium">
+                                                        <span className="flex-shrink-0 text-white flex items-center gap-0.5 text-[12px] bg-white/20 hover:bg-white/30 px-1.5 py-0.5 rounded font-medium">
                                                             <Icon name="edit" size={11} />
                                                             <span>改名</span>
                                                         </span>
@@ -576,7 +576,7 @@ const AdminAlbums = () => {
                                 <Icon name="photo_library" size={48} />
                             </div>
                             <h3 className="text-2xl font-black text-slate-800 mb-4 tracking-tight">选择一个相册开始管理</h3>
-                            <p className="text-slate-400 font-medium max-w-xs leading-relaxed">每一个相册都是一段珍贵的回忆，选择左侧的列表来查看或上传新的照片。</p>
+                            <p className="text-slate-500 font-medium max-w-xs leading-relaxed">每一个相册都是一段珍贵的回忆，选择左侧的列表来查看或上传新的照片。</p>
                         </div>
                     )}
                 </div>
@@ -597,7 +597,7 @@ const AdminAlbums = () => {
                                 className="w-16 h-16 rounded-xl object-cover flex-shrink-0 shadow-xs"
                             />
                             <div className="min-w-0 flex-1">
-                                <p className="text-xs text-slate-400 font-medium">所属相册: {selectedAlbum?.name}</p>
+                                <p className="text-xs text-slate-500 font-medium">所属相册: {selectedAlbum?.name}</p>
                                 <p className="text-xs text-slate-700 truncate mt-0.5 font-bold">
                                     当前名称: {captionModalPhoto.caption || '（未命名）'}
                                 </p>

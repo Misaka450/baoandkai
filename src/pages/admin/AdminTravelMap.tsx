@@ -236,7 +236,7 @@ export default function AdminTravelMap() {
             ) : checkins.length === 0 ? (
                 <Card padding="lg" className="text-center py-20">
                     <Icon name="map" size={48} className="text-slate-200 mx-auto mb-4" />
-                    <p className="text-slate-400 font-bold">还没有打卡记录</p>
+                    <p className="text-slate-500 font-bold">还没有打卡记录</p>
                     <p className="text-slate-300 text-sm mt-1">点击上方按钮添加第一个足迹吧！</p>
                 </Card>
             ) : (
@@ -267,14 +267,14 @@ export default function AdminTravelMap() {
                                         {/* 信息 */}
                                         <div className="flex-1 min-w-0">
                                             <h3 className="font-bold text-slate-800 truncate">{checkin.title}</h3>
-                                            <div className="flex items-center gap-2 text-slate-400 mt-1">
+                                            <div className="flex items-center gap-2 text-slate-500 mt-1">
                                                 <Icon name="location_on" size={12} className="text-primary/50" />
                                                 <span className="text-xs font-medium">{checkin.province}{checkin.city ? ` · ${checkin.city}` : ''}</span>
                                                 <span className="text-slate-200">•</span>
                                                 <span className="text-xs">{formatDate(checkin.date, 'short')}</span>
                                             </div>
                                             {checkin.description && (
-                                                <p className="text-xs text-slate-400 truncate mt-1">{checkin.description}</p>
+                                                <p className="text-xs text-slate-500 truncate mt-1">{checkin.description}</p>
                                             )}
                                         </div>
 
@@ -414,7 +414,7 @@ export default function AdminTravelMap() {
                                     />
                                     <div className="text-center">
                                         <Icon name="add_photo_alternate" size={24} className="text-slate-300 mx-auto mb-1" />
-                                        <span className="text-xs text-slate-400 font-medium">点击上传照片</span>
+                                        <span className="text-xs text-slate-500 font-medium">点击上传照片</span>
                                     </div>
                                 </label>
                             </div>

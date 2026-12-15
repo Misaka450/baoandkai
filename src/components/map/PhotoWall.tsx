@@ -29,7 +29,7 @@ export default function PhotoWall({ checkins, onPhotoClick }: PhotoWallProps) {
                 <div className="w-20 h-20 rounded-full bg-slate-50 flex items-center justify-center mx-auto mb-6">
                     <Icon name="photo_library" size={32} className="text-slate-300" />
                 </div>
-                <h3 className="text-xl font-black text-slate-400 mb-2">还没有照片</h3>
+                <h3 className="text-xl font-black text-slate-500 mb-2">还没有照片</h3>
                 <p className="text-slate-300 text-sm">在管理后台添加照片后，这里会显示你们的旅行回忆</p>
             </div>
         )
@@ -45,7 +45,7 @@ export default function PhotoWall({ checkins, onPhotoClick }: PhotoWallProps) {
                         className={`p-2 rounded-xl transition-colors ${
                             viewMode === 'grid' 
                                 ? 'bg-primary/10 text-primary' 
-                                : 'bg-slate-100 text-slate-400 hover:text-slate-600'
+                                : 'bg-slate-100 text-slate-500 hover:text-slate-600'
                         }`}
                     >
                         <Icon name="grid_view" size={20} />
@@ -55,13 +55,13 @@ export default function PhotoWall({ checkins, onPhotoClick }: PhotoWallProps) {
                         className={`p-2 rounded-xl transition-colors ${
                             viewMode === 'list' 
                                 ? 'bg-primary/10 text-primary' 
-                                : 'bg-slate-100 text-slate-400 hover:text-slate-600'
+                                : 'bg-slate-100 text-slate-500 hover:text-slate-600'
                         }`}
                     >
                         <Icon name="view_list" size={20} />
                     </button>
                 </div>
-                <span className="text-sm font-bold text-slate-400">
+                <span className="text-sm font-bold text-slate-500">
                     共 {allPhotos.length} 张照片
                 </span>
             </div>
@@ -87,7 +87,7 @@ export default function PhotoWall({ checkins, onPhotoClick }: PhotoWallProps) {
                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
                                 <div className="absolute bottom-0 left-0 right-0 p-2.5 sm:p-4">
                                     <p className="text-white text-xs font-bold truncate">{photo.checkin.title}</p>
-                                    <p className="text-white/80 text-[10px] font-bold uppercase tracking-widest">
+                                    <p className="text-white/80 text-[12px] font-bold uppercase tracking-widest">
                                         {formatDate(photo.checkin.date, 'short')}
                                     </p>
                                 </div>
@@ -117,11 +117,11 @@ export default function PhotoWall({ checkins, onPhotoClick }: PhotoWallProps) {
                                 <h4 className="font-black text-slate-800 mb-1 group-hover:text-primary transition-colors">
                                     {photo.checkin.title}
                                 </h4>
-                                <div className="flex items-center gap-2 text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">
+                                <div className="flex items-center gap-2 text-slate-500 text-xs font-bold uppercase tracking-widest mb-2">
                                     <Icon name="location_on" size={12} className="text-primary/40" />
                                     <span>{photo.checkin.province}{photo.checkin.city ? ` · ${photo.checkin.city}` : ''}</span>
                                 </div>
-                                <p className="text-[10px] text-slate-300 font-bold">
+                                <p className="text-[12px] text-slate-300 font-bold">
                                     {formatDate(photo.checkin.date, 'short')}
                                 </p>
                             </div>

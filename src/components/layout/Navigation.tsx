@@ -223,7 +223,7 @@ export default function Navigation() {
                         className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 focus-visible:outline-2 focus-visible:outline-primary ${
                             isAdminActive
                                 ? 'bg-stone-800 text-white shadow-md shadow-stone-800/20 scale-105'
-                                : 'text-stone-400 hover:text-stone-700 hover:bg-stone-100/80 active:scale-95'
+                                : 'text-stone-500 hover:text-stone-700 hover:bg-stone-100/80 active:scale-95'
                         }`}
                     >
                         <Icon name="settings" size={17} />
@@ -285,7 +285,7 @@ export default function Navigation() {
                                     <h2 className="font-semibold text-stone-800 text-sm tracking-wide">
                                         包包和恺恺的小窝
                                     </h2>
-                                    <p className="text-[11px] text-stone-400">Sweet Memory Space</p>
+                                    <p className="text-[12px] text-stone-500">Sweet Memory Space</p>
                                 </div>
                             </div>
                             <button
@@ -331,13 +331,13 @@ export default function Navigation() {
                                             <div className="text-left">
                                                 <div className="text-base tracking-wide leading-tight">{item.name}</div>
                                                 <div className={`text-xs mt-1 transition-colors ${
-                                                    active ? 'text-white/80' : 'text-stone-400'
+                                                    active ? 'text-white/80' : 'text-stone-500'
                                                 }`}>
                                                     {item.badgeDesc}
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className={`text-xs opacity-60 ${active ? 'text-white' : 'text-stone-400'}`}>
+                                        <div className={`text-xs opacity-60 ${active ? 'text-white' : 'text-stone-500'}`}>
                                             ➔
                                         </div>
                                     </Link>
@@ -353,14 +353,14 @@ export default function Navigation() {
                                 className={`flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs transition-colors ${
                                     isAdminActive
                                         ? 'bg-stone-200/80 text-stone-800 font-semibold'
-                                        : 'text-stone-400 hover:text-stone-700 hover:bg-white/50 active:scale-95'
+                                        : 'text-stone-500 hover:text-stone-700 hover:bg-white/50 active:scale-95'
                                 }`}
                             >
                                 <Icon name="settings" size={16} />
                                 <span>小窝设置与管理</span>
                             </Link>
 
-                            <div className="flex items-center justify-between text-[11px] text-stone-400 px-1 pt-1">
+                            <div className="flex items-center justify-between text-[12px] text-stone-500 px-1 pt-1">
                                 <span>遇见你，是银河赠予我的糖</span>
                                 <span>💕</span>
                             </div>

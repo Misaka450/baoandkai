@@ -57,7 +57,7 @@ export default function TimeCapsule({ onSave, onClose }: TimeCapsuleProps) {
           onClick={onClose}
           className="p-2 rounded-full hover:bg-slate-100 transition-colors"
         >
-          <Icon name="close" size={20} className="text-slate-400" />
+          <Icon name="close" size={20} className="text-slate-500" />
         </button>
       </div>
 

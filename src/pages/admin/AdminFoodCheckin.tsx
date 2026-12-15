@@ -288,7 +288,7 @@ const AdminFoodCheckin = () => {
             <header className="premium-glass -mx-4 px-4 py-4 md:py-6 mb-6 md:mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 backdrop-blur-xl">
                 <div>
                     <h1 className="text-2xl font-black text-slate-800 tracking-tight">美食打卡<span className="text-primary tracking-tighter ml-1">FOODIE</span></h1>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Taste the world, one bite at a time</p>
+                    <p className="text-[12px] font-bold text-slate-500 uppercase tracking-widest">Taste the world, one bite at a time</p>
                 </div>
                 <button
                     onClick={() => setShowForm(true)}
@@ -421,14 +421,14 @@ const AdminFoodCheckin = () => {
                                 {uploading ? (
                                     <div className="flex flex-col items-center">
                                         <div className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent mb-1"></div>
-                                        <span className="text-[10px] font-bold text-primary">上传中...</span>
+                                        <span className="text-[12px] font-bold text-primary">上传中...</span>
                                     </div>
                                 ) : (
                                     <>
                                         <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all">
                                             <Icon name="add_photo_alternate" size={24} />
                                         </div>
-                                        <span className="text-xs font-bold text-slate-400 mt-2">上传照片</span>
+                                        <span className="text-xs font-bold text-slate-500 mt-2">上传照片</span>
                                     </>
                                 )}
                                 <input ref={fileInputRef} type="file" accept="image/*" multiple onChange={handleImageUpload} className="hidden" disabled={uploading} />
@@ -453,7 +453,7 @@ const AdminFoodCheckin = () => {
                             className="col-span-full text-center py-24 glass-card rounded-[3rem]"
                         >
                             <Icon name="restaurant" size={64} className="mx-auto mb-6 text-primary/20 animate-float" />
-                            <p className="text-slate-400 font-bold tracking-tight">空空如也，快去探索美食吧！</p>
+                            <p className="text-slate-500 font-bold tracking-tight">空空如也，快去探索美食吧！</p>
                         </motion.div>
                     ) : (
                         checkins.map((c, index) => (
@@ -479,11 +479,11 @@ const AdminFoodCheckin = () => {
                                         <div className="flex-1 min-w-0">
                                             <div className="flex items-center gap-2 mb-2 flex-wrap">
                                                 <span className="premium-badge">{c.cuisine}</span>
-                                                <span className="px-2 py-0.5 bg-slate-100 text-[10px] font-black text-slate-400 rounded-lg">{c.price_range}</span>
+                                                <span className="px-2 py-0.5 bg-slate-100 text-[12px] font-black text-slate-500 rounded-lg">{c.price_range}</span>
                                             </div>
                                             <h3 className="text-xl font-black text-slate-800 group-hover:text-primary transition-colors truncate">{c.restaurant_name}</h3>
                                             <div className="flex items-center gap-2 mt-1">
-                                                <span className="text-[10px] font-bold text-slate-300 uppercase tracking-widest">{c.date}</span>
+                                                <span className="text-[12px] font-bold text-slate-300 uppercase tracking-widest">{c.date}</span>
                                             </div>
                                         </div>
 
@@ -514,7 +514,7 @@ const AdminFoodCheckin = () => {
                                                 </div>
                                             )}
                                             {/* 显式的拖拽手柄（桌面端支持） */}
-                                            <div className="hidden sm:flex w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-50 text-slate-400 cursor-move items-center justify-center shadow-xs hover:text-primary transition-colors">
+                                            <div className="hidden sm:flex w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-50 text-slate-500 cursor-move items-center justify-center shadow-xs hover:text-primary transition-colors">
                                                 <Icon name="drag_indicator" size={16} />
                                             </div>
                                             <button type="button" onClick={() => handleEdit(c)} className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-stone-100 text-slate-600 hover:bg-primary hover:text-white transition-all flex items-center justify-center active:scale-90" title="编辑"><Icon name="edit" size={14} className="sm:w-4 sm:h-4" /></button>
@@ -545,7 +545,7 @@ const AdminFoodCheckin = () => {
                                             ))}
                                         </div>
                                         {c.address && (
-                                            <span className="text-[10px] font-bold text-slate-300 max-w-[150px] truncate flex items-center gap-1 group-hover:text-slate-400 transition-colors">
+                                            <span className="text-[12px] font-bold text-slate-300 max-w-[150px] truncate flex items-center gap-1 group-hover:text-slate-500 transition-colors">
                                                 <Icon name="location_on" size={12} className="text-primary/40" />
                                                 {c.address}
                                             </span>

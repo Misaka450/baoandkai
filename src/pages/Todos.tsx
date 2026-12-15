@@ -98,7 +98,7 @@ export default function Todos() {
       <main className="max-w-6xl mx-auto px-3.5 md:px-6 pb-20 md:pb-32 pt-[calc(4.25rem+env(safe-area-inset-top,0px))] sm:pt-28 md:pt-40 relative">
         <header className="text-center mb-4 sm:mb-6 md:mb-16 animate-fade-in">
           <h1 className="text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-gradient tracking-tight mb-1 sm:mb-1.5 md:mb-6">愿望清单</h1>
-          <p className="hidden sm:block text-slate-400 font-bold text-[10px] sm:text-xs md:text-sm uppercase tracking-widest leading-relaxed mb-3 sm:mb-4 md:mb-8">
+          <p className="hidden sm:block text-slate-500 font-bold text-[12px] sm:text-xs md:text-sm uppercase tracking-widest leading-relaxed mb-3 sm:mb-4 md:mb-8">
             Dream it. Wish it. Do it together.
           </p>
           <ModuleSubNav section="couple" className="mb-0" />
@@ -119,7 +119,7 @@ export default function Todos() {
                       {completedCount} / {totalCount || todos.length}
                     </span>
                   </h2>
-                  <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 font-medium">
+                  <p className="text-[12px] sm:text-xs text-slate-500 mt-0.5 font-medium">
                     {progress === 100
                       ? '🎉 哇！所有小心愿全部达成啦，继续开启新的浪漫吧！'
                       : `我们已并肩实现了 ${completedCount} 个甜蜜心愿，每一个脚印都是幸福`}
@@ -184,10 +184,10 @@ export default function Todos() {
                   <button
                     type="button"
                     onClick={() => { hapticFeedback('light'); setCategoryFilter('all'); setCurrentPage(1); }}
-                    className={`px-2.5 py-0.5 rounded-md font-bold text-[11px] transition-all ${
+                    className={`px-2.5 py-0.5 rounded-md font-bold text-[12px] transition-all ${
                       categoryFilter === 'all'
                         ? 'bg-rose-100 text-rose-700 border border-rose-200'
-                        : 'text-stone-400 hover:text-stone-700'
+                        : 'text-stone-500 hover:text-stone-700'
                     }`}
                   >
                     全部类别
@@ -197,10 +197,10 @@ export default function Todos() {
                       key={cat}
                       type="button"
                       onClick={() => { hapticFeedback('light'); setCategoryFilter(cat); setCurrentPage(1); }}
-                      className={`px-2.5 py-0.5 rounded-md font-bold text-[11px] transition-all ${
+                      className={`px-2.5 py-0.5 rounded-md font-bold text-[12px] transition-all ${
                         categoryFilter === cat
                           ? 'bg-rose-100 text-rose-700 border border-rose-200'
-                          : 'text-stone-400 hover:text-stone-700'
+                          : 'text-stone-500 hover:text-stone-700'
                       }`}
                     >
                       {cat}
@@ -238,15 +238,15 @@ export default function Todos() {
 
                 <div className="flex-grow pr-6 sm:pr-0">
                   <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-4 flex-wrap">
-                    <span className={`premium-badge !text-[9px] !bg-white/60 !text-slate-500 border-none`}>
+                    <span className={`premium-badge !text-[12px] !bg-white/60 !text-slate-500 border-none`}>
                       {todo.due_date ? formatDate(todo.due_date, 'short') : 'SOMEDAY'}
                     </span>
                     {todo.category && (
-                      <span className={`premium-badge !text-[9px] !bg-white/40 !text-slate-500 border-none`}>
+                      <span className={`premium-badge !text-[12px] !bg-white/40 !text-slate-500 border-none`}>
                         {todo.category}
                       </span>
                     )}
-                    <span className={`premium-badge !text-[9px] border-none sm:hidden ${isCompleted ? '!bg-rose-500 !text-white shadow-xs' : '!bg-white/50 !text-slate-500'}`}>
+                    <span className={`premium-badge !text-[12px] border-none sm:hidden ${isCompleted ? '!bg-rose-500 !text-white shadow-xs' : '!bg-white/50 !text-slate-500'}`}>
                       {isCompleted ? '✓ 已实现' : '进行中'}
                     </span>
                     {isTravelTodo && (
@@ -256,7 +256,7 @@ export default function Todos() {
                           e.stopPropagation()
                           navigate('/map')
                         }}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 text-[9px] sm:text-[10px] font-bold transition-all border border-blue-200/60 active:scale-95 shadow-xs"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 text-[12px] sm:text-[12px] font-bold transition-all border border-blue-200/60 active:scale-95 shadow-xs"
                         title="查看足迹地图"
                       >
                         <Icon name="map" size={10} />
@@ -274,7 +274,7 @@ export default function Todos() {
                     <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all ${isCompleted ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/30 animate-elastic' : 'bg-white border-2 border-slate-100 text-slate-200'}`}>
                       <Icon name="favorite" size={16} className={isCompleted ? "fill-current sm:w-[18px] sm:h-[18px]" : "sm:w-[18px] sm:h-[18px]"} />
                     </div>
-                    <span className={`text-[9px] sm:text-[10px] font-black uppercase tracking-widest ${isCompleted ? 'text-rose-500' : 'text-slate-300'}`}>
+                    <span className={`text-[12px] sm:text-[12px] font-black uppercase tracking-widest ${isCompleted ? 'text-rose-500' : 'text-slate-300'}`}>
                       {isCompleted ? '已共同实现 · 幸福印记' : '计划中 · In Progress'}
                     </span>
                   </div>
@@ -329,10 +329,10 @@ export default function Todos() {
             className="group premium-card !py-5 md:!p-0 !bg-slate-50/50 border-2 border-dashed border-slate-200 flex flex-col items-center justify-center min-h-[120px] md:min-h-[300px] cursor-pointer hover:bg-white hover:border-primary/40 transition-all animate-slide-up"
             style={{ animationDelay: '0.4s' }}
           >
-            <div className="w-12 h-12 md:w-20 md:h-20 rounded-2xl md:rounded-3xl bg-white shadow-sm flex items-center justify-center text-slate-300 group-hover:text-primary group-hover:scale-110 group-hover:rotate-12 transition-all mb-2 md:mb-4">
+            <div className="w-12 h-12 md:w-20 md:h-20 rounded-2xl md:rounded-3xl bg-white shadow-sm flex items-center justify-center text-slate-300 group-hover:text-primary transition-all mb-2 md:mb-4">
               <Icon name="add_circle" size={40} className="w-7 h-7 md:w-10 md:h-10" />
             </div>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">添加甜蜜心愿</p>
+            <p className="text-[12px] font-black text-slate-500 uppercase tracking-widest">添加甜蜜心愿</p>
           </div>
         </div>
 
@@ -348,7 +348,7 @@ export default function Todos() {
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                 }}
                 disabled={currentPage === 1}
-                className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-400 hover:text-primary disabled:opacity-30 transition-all hover:scale-105 active:scale-95"
+                className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-500 hover:text-primary disabled:opacity-30 transition-all hover:scale-105 active:scale-95"
               >
                 <Icon name="chevron_left" size={20} />
               </button>
@@ -381,12 +381,12 @@ export default function Todos() {
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                 }}
                 disabled={currentPage === totalPages}
-                className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-400 hover:text-primary disabled:opacity-30 transition-all hover:scale-105 active:scale-95"
+                className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-500 hover:text-primary disabled:opacity-30 transition-all hover:scale-105 active:scale-95"
               >
                 <Icon name="chevron_right" size={20} />
               </button>
             </div>
-            <p className="text-xs text-slate-400 mt-4 font-medium">
+            <p className="text-xs text-slate-500 mt-4 font-medium">
               第 {currentPage} / {totalPages} 页，共 {filteredTotalCount} 条
             </p>
           </div>
@@ -395,7 +395,7 @@ export default function Todos() {
         {/* 进度控制面板 */}
         <section className="animate-slide-up" style={{ animationDelay: '0.5s' }}>
           <div className="premium-card p-6 md:p-12 max-w-3xl mx-auto overflow-hidden relative group">
-            <div className="absolute -top-12 -left-12 w-40 h-40 bg-primary/5 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-1000"></div>
+            <div className="absolute -top-12 -left-12 w-40 h-40 bg-primary/5 rounded-full blur-3xl transition-transform duration-1000"></div>
 
             <div className="flex items-center justify-between gap-4 mb-6 md:mb-10 relative z-10">
               <div>
@@ -413,7 +413,7 @@ export default function Todos() {
               </div>
             </div>
 
-            <p className="text-center text-xs sm:text-sm md:text-base text-slate-400 font-medium italic opacity-80 relative z-10">
+            <p className="text-center text-xs sm:text-sm md:text-base text-slate-500 font-medium italic opacity-80 relative z-10">
               “我们已经共同完成了 {completedCount} 个甜蜜的约定，未来还有无限可能。”
             </p>
           </div>

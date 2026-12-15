@@ -48,14 +48,14 @@ const AdminLogin: React.FC = () => {
               用户名
             </label>
             <div className="relative">
-              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400">
-                <Icon name="person" size={20} className="text-stone-400" />
+              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500">
+                <Icon name="person" size={20} className="text-stone-500" />
               </div>
               <input
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full pl-12 pr-4 py-3.5 bg-stone-50/80 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-400/50 focus:border-rose-300 transition-all duration-200 placeholder:text-stone-400"
+                className="w-full pl-12 pr-4 py-3.5 bg-stone-50/80 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-400/50 focus:border-rose-300 transition-all duration-200 placeholder:text-stone-500"
                 placeholder="请输入用户名"
                 required
               />
@@ -68,21 +68,21 @@ const AdminLogin: React.FC = () => {
               密码
             </label>
             <div className="relative">
-              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400">
-                <Icon name="lock" size={20} className="text-stone-400" />
+              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500">
+                <Icon name="lock" size={20} className="text-stone-500" />
               </div>
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-12 pr-12 py-3.5 bg-stone-50/80 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-400/50 focus:border-rose-300 transition-all duration-200 placeholder:text-stone-400"
+                className="w-full pl-12 pr-12 py-3.5 bg-stone-50/80 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-400/50 focus:border-rose-300 transition-all duration-200 placeholder:text-stone-500"
                 placeholder="请输入密码"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-600 transition-colors"
               >
                 {showPassword ? <Icon name="visibility_off" size={20} /> : <Icon name="visibility" size={20} />}
               </button>
@@ -117,7 +117,7 @@ const AdminLogin: React.FC = () => {
         </form>
 
         {/* 底部提示 */}
-        <p className="text-center text-stone-400 text-xs mt-6">
+        <p className="text-center text-stone-500 text-xs mt-6">
           仅限管理员登录使用
         </p>
       </div>

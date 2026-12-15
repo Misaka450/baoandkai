@@ -107,7 +107,7 @@ export default function AdminTimeCapsules() {
           <div className="text-center py-12 bg-white rounded-2xl border border-slate-100">
             <Icon name="event" size={48} className="mx-auto text-slate-300 mb-4" />
             <p className="text-slate-500">暂无时间胶囊</p>
-            <p className="text-slate-400 text-sm mt-2">点击右上角创建一个吧～</p>
+            <p className="text-slate-500 text-sm mt-2">点击右上角创建一个吧～</p>
           </div>
         ) : (
           timeCapsules.map((capsule, idx) => (
@@ -132,7 +132,7 @@ export default function AdminTimeCapsules() {
                     </div>
                     <div>
                       <h3 className="font-bold text-slate-800">{capsule.isUnlocked ? '已解锁' : '未解锁'}</h3>
-                      <p className="text-xs text-slate-400">创建于 {formatDate(capsule.createdAt, 'short')}</p>
+                      <p className="text-xs text-slate-500">创建于 {formatDate(capsule.createdAt, 'short')}</p>
                     </div>
                   </div>
                   <p className="text-slate-600 mb-4 leading-relaxed">{capsule.message}</p>
@@ -150,7 +150,7 @@ export default function AdminTimeCapsules() {
                 </div>
                 <button
                   onClick={() => handleDelete(capsule.id)}
-                  className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-all"
+                  className="p-2 text-slate-500 hover:text-red-500 hover:bg-red-50 rounded-full transition-all"
                   title="删除"
                 >
                   <Icon name="delete" size={20} />

@@ -135,7 +135,7 @@ export default function FoodCheckin() {
     if (!rating) return null
     return (
       <div className="flex items-center gap-2">
-        <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{label}</span>
+        <span className="text-[12px] font-black text-slate-500 uppercase tracking-widest">{label}</span>
         <div className="flex gap-0.5">
           {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className={`w-1.5 h-1.5 rounded-full ${i < rating ? 'bg-primary' : 'bg-slate-100'}`} />
@@ -178,7 +178,7 @@ export default function FoodCheckin() {
       <main className="max-w-6xl mx-auto px-3.5 md:px-6 pb-20 md:pb-32 pt-[calc(4.25rem+env(safe-area-inset-top,0px))] sm:pt-28 md:pt-40 relative">
         <header className="text-center mb-4 sm:mb-8 md:mb-16 animate-fade-in">
           <h1 className="text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-gradient tracking-tight mb-1 sm:mb-1.5 md:mb-6">美食足迹</h1>
-          <p className="hidden sm:block text-slate-400 font-bold text-[10px] sm:text-xs md:text-sm uppercase tracking-widest leading-relaxed mb-3 sm:mb-4 md:mb-8">
+          <p className="hidden sm:block text-slate-500 font-bold text-[12px] sm:text-xs md:text-sm uppercase tracking-widest leading-relaxed mb-3 sm:mb-4 md:mb-8">
             Discovering the world, one bite at a time
           </p>
 
@@ -192,9 +192,9 @@ export default function FoodCheckin() {
                   setFilter(c.name)
                   setCurrentPage(1)
                 }}
-                className={`px-3 py-1.5 md:px-6 md:py-2.5 rounded-xl md:rounded-2xl text-[9px] md:text-[10px] font-black uppercase tracking-widest flex items-center gap-1.5 md:gap-2 transition-all whitespace-nowrap shrink-0 ${filter === c.name
+                className={`px-3 py-1.5 md:px-6 md:py-2.5 rounded-xl md:rounded-2xl text-[12px] md:text-[12px] font-black uppercase tracking-widest flex items-center gap-1.5 md:gap-2 transition-all whitespace-nowrap shrink-0 ${filter === c.name
                   ? 'bg-slate-900 text-white shadow-xl shadow-slate-200'
-                  : 'text-slate-400 hover:text-slate-600 hover:bg-white/50'
+                  : 'text-slate-500 hover:text-slate-600 hover:bg-white/50'
                   }`}
               >
                 <Icon name={c.icon} size={14} />
@@ -211,7 +211,7 @@ export default function FoodCheckin() {
                 className={`px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
                   viewMode === 'grid'
                     ? 'bg-primary/10 text-primary'
-                    : 'bg-white/50 text-slate-400 hover:text-slate-600'
+                    : 'bg-white/50 text-slate-500 hover:text-slate-600'
                 }`}
               >
                 <Icon name="grid_view" size={15} />
@@ -222,7 +222,7 @@ export default function FoodCheckin() {
                 className={`px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
                   viewMode === 'stats'
                     ? 'bg-primary/10 text-primary'
-                    : 'bg-white/50 text-slate-400 hover:text-slate-600'
+                    : 'bg-white/50 text-slate-500 hover:text-slate-600'
                 }`}
               >
                 <Icon name="bar_chart" size={15} />
@@ -241,14 +241,14 @@ export default function FoodCheckin() {
             <FoodStats checkins={statsCheckins} />
           </motion.div>
         ) : checkins.length === 0 ? (
-          <div className="text-center py-16 md:py-24 text-slate-400 animate-fade-in">
+          <div className="text-center py-16 md:py-24 text-slate-500 animate-fade-in">
             <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-slate-50 flex items-center justify-center mx-auto mb-4 shadow-sm border border-slate-100">
               <Icon name="restaurant" size={32} className="text-slate-300 md:w-10 md:h-10" />
             </div>
             <h3 className="text-base sm:text-lg md:text-xl font-bold text-slate-600 mb-2">
               {filter !== 'all' ? '暂无该分类的美食记录' : '还没有美食打卡记录'}
             </h3>
-            <p className="text-slate-400 text-xs sm:text-sm max-w-sm mx-auto">
+            <p className="text-slate-500 text-xs sm:text-sm max-w-sm mx-auto">
               {filter !== 'all' ? '切换其他分类看看，或在后台添加美味记录~' : '在后台记录你们一起品尝过的第一道美味吧~'}
             </p>
           </div>
@@ -267,17 +267,17 @@ export default function FoodCheckin() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
 
                   <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 premium-glass !bg-white/90 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border-none shadow-sm">
-                    <span className="text-[9px] sm:text-[10px] font-black text-primary uppercase tracking-widest">{checkin.cuisine}</span>
+                    <span className="text-[12px] sm:text-[12px] font-black text-primary uppercase tracking-widest">{checkin.cuisine}</span>
                   </div>
 
                   {checkin.price_range && (
                     <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 bg-slate-900/80 backdrop-blur-md px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full shadow-sm">
-                      <span className="text-[9px] sm:text-[10px] font-black text-white tracking-widest">¥{checkin.price_range}/Person</span>
+                      <span className="text-[12px] sm:text-[12px] font-black text-white tracking-widest">¥{checkin.price_range}/Person</span>
                     </div>
                   )}
 
                   {images.length > 1 && (
-                    <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 bg-white/20 backdrop-blur-md px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl sm:rounded-2xl text-[9px] sm:text-[10px] text-white font-black uppercase tracking-widest flex items-center gap-1.5 border border-white/20">
+                    <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 bg-white/20 backdrop-blur-md px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl sm:rounded-2xl text-[12px] sm:text-[12px] text-white font-black uppercase tracking-widest flex items-center gap-1.5 border border-white/20">
                       <Icon name="photo_library" size={12} />
                       {images.length} Photos
                     </div>
@@ -301,21 +301,21 @@ export default function FoodCheckin() {
                         title="在足迹地图中查看"
                       >
                         <Icon name="location_on" size={12} className="text-primary group-hover/loc:scale-110 transition-transform shrink-0" />
-                        <span className="text-[10px] sm:text-[11px] font-bold truncate">{checkin.address}</span>
+                        <span className="text-[12px] sm:text-[12px] font-bold truncate">{checkin.address}</span>
                       </button>
                     ) : (
-                      <div className="flex items-center gap-1.5 text-slate-400">
+                      <div className="flex items-center gap-1.5 text-slate-500">
                         <Icon name="location_on" size={13} className="text-primary/40" />
-                        <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest truncate">Somewhere delicious</span>
+                        <span className="text-[12px] sm:text-[12px] font-black uppercase tracking-widest truncate">Somewhere delicious</span>
                       </div>
                     )}
-                    <span className="text-[9px] sm:text-[10px] text-slate-400 font-semibold shrink-0">{formatDate(checkin.date, 'short')}</span>
+                    <span className="text-[12px] sm:text-[12px] text-slate-500 font-semibold shrink-0">{formatDate(checkin.date, 'short')}</span>
                   </div>
 
                   {checkin.recommended_dishes && (
                     <div className="mb-2 sm:mb-6 flex flex-wrap gap-1 sm:gap-2">
                       {checkin.recommended_dishes.split(/[,，、]/).filter(Boolean).slice(0, 3).map((dish, i) => (
-                        <span key={i} className="premium-badge !bg-slate-50 !text-slate-500 !shadow-none border border-slate-100 !text-[9px] sm:!text-[10px]">
+                        <span key={i} className="premium-badge !bg-slate-50 !text-slate-500 !shadow-none border border-slate-100 !text-[12px] sm:!text-[12px]">
                           {dish.trim()}
                         </span>
                       ))}
@@ -346,7 +346,7 @@ export default function FoodCheckin() {
                         </div>
                       ))}
                       {images.length > 4 && (
-                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-slate-900 text-white flex items-center justify-center text-[9px] sm:text-[10px] font-black">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-slate-900 text-white flex items-center justify-center text-[12px] sm:text-[12px] font-black">
                           +{images.length - 4}
                         </div>
                       )}
@@ -370,7 +370,7 @@ export default function FoodCheckin() {
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                 }}
                 disabled={currentPage === 1}
-                className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-400 hover:text-primary disabled:opacity-30 transition-all hover:scale-110 active:scale-95"
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-500 hover:text-primary disabled:opacity-30 transition-all hover:scale-110 active:scale-95"
               >
                 <Icon name="chevron_left" size={24} />
               </button>
@@ -399,12 +399,12 @@ export default function FoodCheckin() {
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                 }}
                 disabled={currentPage === totalPages}
-                className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-400 hover:text-primary disabled:opacity-30 transition-all hover:scale-110 active:scale-95"
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-500 hover:text-primary disabled:opacity-30 transition-all hover:scale-110 active:scale-95"
               >
                 <Icon name="chevron_right" size={24} />
               </button>
             </div>
-            <p className="text-xs text-slate-400 mt-4 font-medium">
+            <p className="text-xs text-slate-500 mt-4 font-medium">
               第 {currentPage} / {totalPages} 页，共 {totalCount} 条
             </p>
           </div>

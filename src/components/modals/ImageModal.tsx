@@ -353,7 +353,7 @@ export default function ImageModal({
       >
         <div className="flex items-center gap-2 md:gap-3 pointer-events-auto">
           <div className="bg-black/40 backdrop-blur-md px-2.5 md:px-4 py-1 md:py-2 rounded-lg md:rounded-2xl border border-white/10">
-            <span className="text-[9px] md:text-[10px] font-black text-white uppercase tracking-wider md:tracking-[0.2em]">
+            <span className="text-[12px] md:text-[12px] font-black text-white uppercase tracking-wider md:tracking-[0.2em]">
               {images.length > 0 ? `${currentIndex + 1} / ${images.length}` : 'VIEWER'}
             </span>
           </div>
@@ -369,7 +369,7 @@ export default function ImageModal({
             title="下载原图"
           >
             <Icon name="download" size={16} className="md:w-[18px] md:h-[18px]" />
-            <span className="text-[10px] font-bold hidden md:inline">下载</span>
+            <span className="text-[12px] font-bold hidden md:inline">下载</span>
           </button>
           <button
             onClick={(e) => {
@@ -381,12 +381,12 @@ export default function ImageModal({
             title="拍立得相片"
           >
             <Icon name="photo_camera" size={16} className="md:w-[18px] md:h-[18px]" />
-            <span className="text-[10px] font-bold hidden md:inline">拍立得</span>
+            <span className="text-[12px] font-bold hidden md:inline">拍立得</span>
           </button>
           {!isFullLoaded && (
             <div className="hidden md:flex items-center gap-2 bg-primary/20 backdrop-blur-md px-3 py-1.5 rounded-xl border border-primary/20">
               <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
-              <span className="text-[10px] font-black text-primary uppercase tracking-widest">Loading</span>
+              <span className="text-[12px] font-black text-primary uppercase tracking-widest">Loading</span>
             </div>
           )}
         </div>

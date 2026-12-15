@@ -264,8 +264,8 @@ const AdminTodos = () => {
                                     </div>
                                 ) : (
                                     <>
-                                        <Icon name="add_photo_alternate" size={24} className="text-slate-400 group-hover:text-primary transition-colors" />
-                                        <span className="text-[10px] font-bold text-slate-400 mt-1 uppercase">上传</span>
+                                        <Icon name="add_photo_alternate" size={24} className="text-slate-500 group-hover:text-primary transition-colors" />
+                                        <span className="text-[12px] font-bold text-slate-500 mt-1 uppercase">上传</span>
                                     </>
                                 )}
                                 <input ref={fileInputRef} type="file" accept="image/*" multiple onChange={(e) => handleImageUpload(e)} className="hidden" disabled={uploading} />
@@ -296,7 +296,7 @@ const AdminTodos = () => {
 
                     {/* 双人印章认领选择 */}
                     <div>
-                        <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 ml-1">
+                        <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 ml-1">
                             达成印章 / WHO COMPLETED
                         </label>
                         <div className="grid grid-cols-3 gap-2">
@@ -356,8 +356,8 @@ const AdminTodos = () => {
                                         </div>
                                     ) : (
                                         <>
-                                            <Icon name="add_photo_alternate" size={24} className="text-slate-400 group-hover:text-primary transition-colors" />
-                                            <span className="text-[10px] font-bold text-slate-400 mt-1 uppercase">上传</span>
+                                            <Icon name="add_photo_alternate" size={24} className="text-slate-500 group-hover:text-primary transition-colors" />
+                                            <span className="text-[12px] font-bold text-slate-500 mt-1 uppercase">上传</span>
                                         </>
                                     )}
                                     <input ref={completionFileRef} type="file" accept="image/*" multiple onChange={(e) => handleImageUpload(e, true)} className="hidden" disabled={uploading} />
@@ -382,7 +382,7 @@ const AdminTodos = () => {
                 {todos.length === 0 ? (
                     <div className="text-center py-24 glass-card rounded-[3rem]">
                         <Icon name="favorite" size={64} className="mx-auto mb-6 text-primary/20 animate-float" />
-                        <p className="text-slate-400 font-bold tracking-tight">我们的愿望盒还是空的...</p>
+                        <p className="text-slate-500 font-bold tracking-tight">我们的愿望盒还是空的...</p>
                     </div>
                 ) : (
                     todos.map((t, index) => (
@@ -406,10 +406,10 @@ const AdminTodos = () => {
                                                 <h3 className={`text-base sm:text-lg md:text-xl font-black text-slate-800 transition-all duration-500 ${t.status === 'completed' ? 'opacity-40 italic' : ''}`}>
                                                     {t.title}
                                                 </h3>
-                                                <span className={`premium-badge !bg-slate-50 !text-slate-400 border border-slate-100 !text-[9px] sm:!text-[10px]`}>
+                                                <span className={`premium-badge !bg-slate-50 !text-slate-500 border border-slate-100 !text-[12px] sm:!text-[12px]`}>
                                                     {t.category}
                                                 </span>
-                                                <span className={`px-2.5 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-[10px] font-black rounded-full uppercase tracking-tighter ${t.priority === 3 ? 'bg-red-50 text-red-500' : t.priority === 2 ? 'bg-yellow-50 text-yellow-600' : 'bg-green-50 text-green-600'
+                                                <span className={`px-2.5 py-0.5 sm:px-3 sm:py-1 text-[12px] sm:text-[12px] font-black rounded-full uppercase tracking-tighter ${t.priority === 3 ? 'bg-red-50 text-red-500' : t.priority === 2 ? 'bg-yellow-50 text-yellow-600' : 'bg-green-50 text-green-600'
                                                     }`}>
                                                     {priorities.find(p => p.value === t.priority)?.label}级优先
                                                 </span>
@@ -441,7 +441,7 @@ const AdminTodos = () => {
                                         )}
 
                                         {t.due_date && (
-                                            <div className="flex items-center gap-2 text-[10px] font-black text-slate-300 uppercase tracking-widest mb-4">
+                                            <div className="flex items-center gap-2 text-[12px] font-black text-slate-300 uppercase tracking-widest mb-4">
                                                 <Icon name="event" size={14} />
                                                 DEALINE: {t.due_date}
                                             </div>
@@ -456,7 +456,7 @@ const AdminTodos = () => {
                                                     </div>
                                                 ))}
                                                 {t.images.length > 5 && (
-                                                    <div className="w-12 h-12 rounded-2xl bg-slate-100 border-2 border-white flex items-center justify-center text-[10px] font-black text-slate-400">
+                                                    <div className="w-12 h-12 rounded-2xl bg-slate-100 border-2 border-white flex items-center justify-center text-[12px] font-black text-slate-500">
                                                         +{t.images.length - 5}
                                                     </div>
                                                 )}
@@ -468,7 +468,7 @@ const AdminTodos = () => {
                                                 <div className="absolute -right-4 -top-4 text-primary/10 group-hover/success:scale-150 transition-transform duration-1000">
                                                     <Icon name="celebration" size={120} />
                                                 </div>
-                                                <p className="text-[10px] font-black text-primary uppercase tracking-widest mb-3 flex items-center gap-2">
+                                                <p className="text-[12px] font-black text-primary uppercase tracking-widest mb-3 flex items-center gap-2">
                                                     <span className="w-4 h-[1px] bg-primary/40"></span>
                                                     ACHIEVED MOMENT
                                                 </p>

@@ -142,7 +142,7 @@ export default function CheckinCard({ checkins, cityName, onClose, onRefresh, on
                                     </div>
                                     <div>
                                         <h3 className="font-black text-lg text-slate-800">{cityName}</h3>
-                                        <p className="text-[10px] font-bold text-primary uppercase tracking-widest">
+                                        <p className="text-[12px] font-bold text-primary uppercase tracking-widest">
                                             {checkins.length} 个足迹 · {matchedFoods.length} 家美食 · {matchedTodos.length} 条心愿
                                         </p>
                                     </div>
@@ -154,7 +154,7 @@ export default function CheckinCard({ checkins, cityName, onClose, onRefresh, on
                                                 const firstCheckin = checkins[0]
                                                 if (firstCheckin) onNavigateToTimeline(firstCheckin.province, firstCheckin.city || undefined)
                                             }}
-                                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/5 hover:bg-primary/10 text-primary text-[11px] font-bold transition-all ml-2"
+                                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/5 hover:bg-primary/10 text-primary text-[12px] font-bold transition-all ml-2"
                                         >
                                             <Icon name="timeline" size={14} />
                                             时间轴
@@ -164,7 +164,7 @@ export default function CheckinCard({ checkins, cityName, onClose, onRefresh, on
                                 <button
                                     type="button"
                                     onClick={onClose}
-                                    className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-200 transition-all"
+                                    className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:text-slate-600 hover:bg-slate-200 transition-all"
                                 >
                                     <Icon name="close" size={16} />
                                 </button>
@@ -214,7 +214,7 @@ export default function CheckinCard({ checkins, cityName, onClose, onRefresh, on
                             {activeTab === 'checkins' && (
                                 <div className="space-y-6">
                                     {checkins.length === 0 ? (
-                                        <div className="py-12 text-center text-slate-400">
+                                        <div className="py-12 text-center text-slate-500">
                                             <p className="text-sm">暂无该城市的足迹打卡记录</p>
                                         </div>
                                     ) : (
@@ -270,7 +270,7 @@ export default function CheckinCard({ checkins, cityName, onClose, onRefresh, on
                                                     {checkin.description && (
                                                         <p className="text-slate-500 text-sm leading-relaxed mb-3">{checkin.description}</p>
                                                     )}
-                                                    <p className="text-[10px] font-bold text-slate-300 uppercase tracking-widest">
+                                                    <p className="text-[12px] font-bold text-slate-300 uppercase tracking-widest">
                                                         {formatDate(checkin.date)}
                                                     </p>
 
@@ -308,7 +308,7 @@ export default function CheckinCard({ checkins, cityName, onClose, onRefresh, on
                                             <p className="font-bold text-slate-700 text-sm mb-1">
                                                 暂无 {cleanCity || cityName} 的美食打卡
                                             </p>
-                                            <p className="text-slate-400 text-xs mb-5">
+                                            <p className="text-slate-500 text-xs mb-5">
                                                 去美食打卡专区发现或记录当地餐厅吧
                                             </p>
                                             <button
@@ -343,13 +343,13 @@ export default function CheckinCard({ checkins, cityName, onClose, onRefresh, on
                                                                         {food.restaurant_name}
                                                                     </h4>
                                                                     {food.cuisine && (
-                                                                        <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold border border-amber-200/50">
+                                                                        <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[12px] font-bold border border-amber-200/50">
                                                                             {food.cuisine}
                                                                         </span>
                                                                     )}
                                                                 </div>
                                                                 {food.address && (
-                                                                    <div className="flex items-center gap-1 text-slate-400 text-xs">
+                                                                    <div className="flex items-center gap-1 text-slate-500 text-xs">
                                                                         <Icon name="location_on" size={12} className="text-amber-500/70 shrink-0" />
                                                                         <span className="truncate">{food.address}</span>
                                                                     </div>
@@ -374,7 +374,7 @@ export default function CheckinCard({ checkins, cityName, onClose, onRefresh, on
                                                                     .map((dish, i) => (
                                                                         <span
                                                                             key={i}
-                                                                            className="px-2 py-0.5 rounded-md bg-slate-50 text-slate-600 text-[11px] font-medium border border-slate-100"
+                                                                            className="px-2 py-0.5 rounded-md bg-slate-50 text-slate-600 text-[12px] font-medium border border-slate-100"
                                                                         >
                                                                             {dish.trim()}
                                                                         </span>
@@ -410,7 +410,7 @@ export default function CheckinCard({ checkins, cityName, onClose, onRefresh, on
 
                                                         {/* 底部跳转链接 */}
                                                         <div className="pt-2 border-t border-slate-50 flex items-center justify-between">
-                                                            <span className="text-[10px] text-slate-300 font-bold">
+                                                            <span className="text-[12px] text-slate-300 font-bold">
                                                                 {food.date ? formatDate(food.date) : ''}
                                                             </span>
                                                             <button
@@ -444,7 +444,7 @@ export default function CheckinCard({ checkins, cityName, onClose, onRefresh, on
                                             <p className="font-bold text-slate-700 text-sm mb-1">
                                                 暂无与 {cleanCity || cityName} 相关的心愿清单
                                             </p>
-                                            <p className="text-slate-400 text-xs mb-5">
+                                            <p className="text-slate-500 text-xs mb-5">
                                                 记录下想和TA一起在此完成的浪漫约定吧
                                             </p>
                                             <button
@@ -477,13 +477,13 @@ export default function CheckinCard({ checkins, cityName, onClose, onRefresh, on
                                                                     {todo.title}
                                                                 </h4>
                                                                 {todo.category && (
-                                                                    <span className="px-2 py-0.5 rounded-full bg-slate-50 text-slate-500 text-[10px] font-bold border border-slate-100">
+                                                                    <span className="px-2 py-0.5 rounded-full bg-slate-50 text-slate-500 text-[12px] font-bold border border-slate-100">
                                                                         {todo.category}
                                                                     </span>
                                                                 )}
                                                             </div>
                                                             <span
-                                                                className={`px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-wider shrink-0 ${
+                                                                className={`px-2.5 py-0.5 rounded-full text-[12px] font-black tracking-wider shrink-0 ${
                                                                     isCompleted
                                                                         ? 'bg-emerald-50 text-emerald-600 border border-emerald-200/60'
                                                                         : 'bg-rose-50 text-rose-600 border border-rose-200/60'
@@ -508,7 +508,7 @@ export default function CheckinCard({ checkins, cityName, onClose, onRefresh, on
 
                                                         {/* 底部跳转到 /todos */}
                                                         <div className="pt-2 border-t border-slate-50 flex items-center justify-between">
-                                                            <span className="text-[10px] text-slate-300 font-bold">
+                                                            <span className="text-[12px] text-slate-300 font-bold">
                                                                 {todo.due_date ? formatDate(todo.due_date) : (todo.created_at ? formatDate(todo.created_at) : '')}
                                                             </span>
                                                             <button
@@ -568,7 +568,7 @@ export default function CheckinCard({ checkins, cityName, onClose, onRefresh, on
                                     <Icon name="delete" size={30} />
                                 </div>
                                 <h3 className="text-xl font-black text-slate-800 mb-2">确认删除</h3>
-                                <p className="text-slate-400 text-sm mb-6">确定要删除这条足迹记录吗？此操作不可恢复。</p>
+                                <p className="text-slate-500 text-sm mb-6">确定要删除这条足迹记录吗？此操作不可恢复。</p>
                                 
                                 <div className="flex gap-3">
                                     <button

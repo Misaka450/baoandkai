@@ -182,7 +182,7 @@ export default function TravelMap() {
                 {/* 标题 */}
                 <header className="text-center mb-6 md:mb-12 animate-fade-in">
                     <h1 className="text-2xl sm:text-4xl md:text-6xl font-black text-gradient tracking-tight mb-1.5 md:mb-6">足迹地图</h1>
-                    <p className="text-slate-400 font-bold text-[11px] md:text-sm uppercase tracking-widest leading-relaxed mb-4 md:mb-8">
+                    <p className="text-slate-500 font-bold text-[12px] md:text-sm uppercase tracking-widest leading-relaxed mb-4 md:mb-8">
                         Every place we've been, every memory we've made
                     </p>
 
@@ -202,7 +202,7 @@ export default function TravelMap() {
                                 }`}
                             >
                                 <Icon name={item.icon} size={15} className="md:w-4 md:h-4" />
-                                <span className="text-[11px] sm:text-xs md:text-sm">{item.label}</span>
+                                <span className="text-[12px] sm:text-xs md:text-sm">{item.label}</span>
                             </button>
                         ))}
                     </nav>
@@ -230,28 +230,28 @@ export default function TravelMap() {
                         <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 md:gap-3 mt-6 md:mt-8">
                             <button
                                 onClick={() => setShowTravelPlayback(true)}
-                                className="flex items-center gap-1 sm:gap-1.5 md:gap-2 px-2.5 sm:px-3 md:px-5 py-2 md:py-2.5 bg-gradient-to-r from-amber-500/15 via-rose-500/15 to-primary/20 hover:from-amber-500/25 hover:to-primary/30 rounded-lg md:rounded-xl font-bold text-[11px] sm:text-xs md:text-sm text-amber-700 transition-all shadow-sm border border-amber-500/20"
+                                className="flex items-center gap-1 sm:gap-1.5 md:gap-2 px-2.5 sm:px-3 md:px-5 py-2 md:py-2.5 bg-gradient-to-r from-amber-500/15 via-rose-500/15 to-primary/20 hover:from-amber-500/25 hover:to-primary/30 rounded-lg md:rounded-xl font-bold text-[12px] sm:text-xs md:text-sm text-amber-700 transition-all shadow-sm border border-amber-500/20"
                             >
                                 <Icon name="flight" size={16} className="text-amber-600" />
                                 <span>时光漫游</span>
                             </button>
                             <button
                                 onClick={() => setShowAnnualReport(true)}
-                                className="flex items-center gap-1 sm:gap-1.5 md:gap-2 px-2.5 sm:px-3 md:px-5 py-2 md:py-2.5 bg-gradient-to-r from-primary/10 to-primary/20 hover:from-primary/20 hover:to-primary/30 rounded-lg md:rounded-xl font-bold text-[11px] sm:text-xs md:text-sm text-primary transition-all shadow-sm"
+                                className="flex items-center gap-1 sm:gap-1.5 md:gap-2 px-2.5 sm:px-3 md:px-5 py-2 md:py-2.5 bg-gradient-to-r from-primary/10 to-primary/20 hover:from-primary/20 hover:to-primary/30 rounded-lg md:rounded-xl font-bold text-[12px] sm:text-xs md:text-sm text-primary transition-all shadow-sm"
                             >
                                 <Icon name="auto_awesome" size={16} />
                                 <span>年度报告</span>
                             </button>
                             <button
                                 onClick={() => setShowSlideshow(true)}
-                                className="flex items-center gap-1 sm:gap-1.5 md:gap-2 px-2.5 sm:px-3 md:px-5 py-2 md:py-2.5 bg-gradient-to-r from-primary/10 to-primary/20 hover:from-primary/20 hover:to-primary/30 rounded-lg md:rounded-xl font-bold text-[11px] sm:text-xs md:text-sm text-primary transition-all shadow-sm"
+                                className="flex items-center gap-1 sm:gap-1.5 md:gap-2 px-2.5 sm:px-3 md:px-5 py-2 md:py-2.5 bg-gradient-to-r from-primary/10 to-primary/20 hover:from-primary/20 hover:to-primary/30 rounded-lg md:rounded-xl font-bold text-[12px] sm:text-xs md:text-sm text-primary transition-all shadow-sm"
                             >
                                 <Icon name="slideshow" size={16} />
                                 <span>幻灯片</span>
                             </button>
                             <button
                                 onClick={() => setShowHeatmap(!showHeatmap)}
-                                className={`flex items-center gap-1 sm:gap-1.5 md:gap-2 px-2.5 sm:px-3 md:px-5 py-2 md:py-2.5 rounded-lg md:rounded-xl font-bold text-[11px] sm:text-xs md:text-sm transition-all shadow-sm ${
+                                className={`flex items-center gap-1 sm:gap-1.5 md:gap-2 px-2.5 sm:px-3 md:px-5 py-2 md:py-2.5 rounded-lg md:rounded-xl font-bold text-[12px] sm:text-xs md:text-sm transition-all shadow-sm ${
                                     showHeatmap
                                         ? 'bg-gradient-to-r from-orange-100 to-red-100 text-red-600'
                                         : 'bg-gradient-to-r from-primary/10 to-primary/20 hover:from-primary/20 hover:to-primary/30 text-primary'
@@ -262,7 +262,7 @@ export default function TravelMap() {
                             </button>
                             <button
                                 onClick={() => setShowRoute(!showRoute)}
-                                className={`flex items-center gap-1 sm:gap-1.5 md:gap-2 px-2.5 sm:px-3 md:px-5 py-2 md:py-2.5 rounded-lg md:rounded-xl font-bold text-[11px] sm:text-xs md:text-sm transition-all shadow-sm ${
+                                className={`flex items-center gap-1 sm:gap-1.5 md:gap-2 px-2.5 sm:px-3 md:px-5 py-2 md:py-2.5 rounded-lg md:rounded-xl font-bold text-[12px] sm:text-xs md:text-sm transition-all shadow-sm ${
                                     showRoute
                                         ? 'bg-gradient-to-r from-emerald-100 to-emerald-100 text-emerald-600'
                                         : 'bg-gradient-to-r from-primary/10 to-primary/20 hover:from-primary/20 hover:to-primary/30 text-primary'
@@ -475,7 +475,7 @@ export default function TravelMap() {
                             </span>
                             <div>
                                 <h2 className="text-2xl font-black text-slate-800 tracking-tight">最近足迹</h2>
-                                <p className="text-slate-400 font-bold text-[10px] uppercase tracking-widest">Recent footprints</p>
+                                <p className="text-slate-500 font-bold text-[12px] uppercase tracking-widest">Recent footprints</p>
                             </div>
                         </div>
 
@@ -504,14 +504,14 @@ export default function TravelMap() {
                                     )}
                                     <div className="p-5">
                                         <h3 className="font-black text-lg text-slate-800 mb-1 truncate group-hover:text-primary transition-colors">{checkin.title}</h3>
-                                        <div className="flex items-center gap-1.5 text-slate-400 mb-2">
+                                        <div className="flex items-center gap-1.5 text-slate-500 mb-2">
                                             <Icon name="location_on" size={12} className="text-primary/40" />
-                                            <span className="text-[10px] font-bold uppercase tracking-widest">{checkin.province}{checkin.city ? ` · ${checkin.city}` : ''}</span>
+                                            <span className="text-[12px] font-bold uppercase tracking-widest">{checkin.province}{checkin.city ? ` · ${checkin.city}` : ''}</span>
                                         </div>
                                         {checkin.description && (
-                                            <p className="text-slate-400 text-xs line-clamp-2 leading-relaxed">{checkin.description}</p>
+                                            <p className="text-slate-500 text-xs line-clamp-2 leading-relaxed">{checkin.description}</p>
                                         )}
-                                        <p className="text-[10px] text-slate-300 font-bold uppercase tracking-widest mt-3">{checkin.date}</p>
+                                        <p className="text-[12px] text-slate-300 font-bold uppercase tracking-widest mt-3">{checkin.date}</p>
                                     </div>
                                 </motion.div>
                             ))}
@@ -525,7 +525,7 @@ export default function TravelMap() {
                         <div className="w-20 h-20 rounded-full bg-slate-50 flex items-center justify-center mx-auto mb-6">
                             <Icon name="map" size={32} className="text-slate-300" />
                         </div>
-                        <h3 className="text-xl font-black text-slate-400 mb-2">还没有足迹</h3>
+                        <h3 className="text-xl font-black text-slate-500 mb-2">还没有足迹</h3>
                         <p className="text-slate-300 text-sm">在管理后台添加你们的第一个打卡地点吧 ✈️</p>
                     </div>
                 )}

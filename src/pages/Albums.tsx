@@ -106,7 +106,7 @@ export default function Albums() {
       <main className="max-w-6xl mx-auto px-3.5 md:px-6 pb-24 md:pb-32 pt-[calc(4.25rem+env(safe-area-inset-top,0px))] sm:pt-28 md:pt-40 relative">
         <header className="text-center mb-4 sm:mb-6 md:mb-12 animate-fade-in">
           <h1 className="text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-gradient tracking-tight mb-1 sm:mb-1.5 md:mb-6">时光画册</h1>
-          <p className="hidden sm:block text-slate-400 font-bold text-[10px] sm:text-xs md:text-sm uppercase tracking-widest leading-relaxed mb-3 sm:mb-4 md:mb-8">
+          <p className="hidden sm:block text-slate-500 font-bold text-[12px] sm:text-xs md:text-sm uppercase tracking-widest leading-relaxed mb-3 sm:mb-4 md:mb-8">
             Every photo tells a story that never ends
           </p>
           <ModuleSubNav section="memory" className="mb-0" />
@@ -143,7 +143,7 @@ export default function Albums() {
 
           {/* 排序选项 */}
           <div className="flex items-center gap-1 sm:gap-1.5 md:gap-2 w-full sm:w-auto overflow-x-auto no-scrollbar justify-start sm:justify-end">
-            <span className="hidden sm:inline text-xs font-bold text-slate-400 uppercase tracking-widest mr-1">排序:</span>
+            <span className="hidden sm:inline text-xs font-bold text-slate-500 uppercase tracking-widest mr-1">排序:</span>
             {[
               { value: 'newest', label: '最新' },
               { value: 'oldest', label: '最早' },
@@ -157,7 +157,7 @@ export default function Albums() {
                   setSortBy(option.value as SortOption)
                   setCurrentPage(1)
                 }}
-                className={`flex-shrink-0 px-2.5 py-1 sm:py-1.5 md:px-4 md:py-2 rounded-lg md:rounded-xl text-[10px] sm:text-[11px] md:text-xs font-bold uppercase tracking-wider transition-all active:scale-95 ${
+                className={`flex-shrink-0 px-2.5 py-1 sm:py-1.5 md:px-4 md:py-2 rounded-lg md:rounded-xl text-[12px] sm:text-[12px] md:text-xs font-bold uppercase tracking-wider transition-all active:scale-95 ${
                   sortBy === option.value
                     ? 'bg-primary text-white shadow-xs sm:shadow-md shadow-primary/20'
                     : 'bg-white/80 text-slate-500 hover:bg-white hover:text-slate-700 border border-slate-100'
@@ -172,7 +172,7 @@ export default function Albums() {
         {/* 结果统计 */}
         {debouncedSearchQuery && (
           <div className="text-center mb-6 animate-fade-in">
-            <p className="text-xs md:text-sm text-slate-400">
+            <p className="text-xs md:text-sm text-slate-500">
               找到 <span className="font-bold text-primary">{totalMatched}</span> 个相册
             </p>
           </div>
@@ -184,7 +184,7 @@ export default function Albums() {
             <div className="w-16 h-16 md:w-24 md:h-24 rounded-full bg-slate-50 flex items-center justify-center mx-auto mb-4 md:mb-6">
               <Icon name="photo_library" size={36} className="text-slate-200 md:w-12 md:h-12" />
             </div>
-            <h3 className="text-lg md:text-2xl font-black text-slate-400 mb-2 md:mb-3">
+            <h3 className="text-lg md:text-2xl font-black text-slate-500 mb-2 md:mb-3">
               {debouncedSearchQuery ? '没有找到匹配的相册' : '还没有相册'}
             </h3>
             <p className="text-slate-300 text-xs md:text-sm max-w-md mx-auto">
@@ -215,7 +215,7 @@ export default function Albums() {
                     ) : (
                       <div className="w-full h-full flex flex-col items-center justify-center bg-slate-50 text-slate-200">
                         <Icon name="photo_library" size={32} className="mb-1 opacity-50 md:w-16 md:h-16" />
-                        <p className="text-[8px] md:text-[10px] font-black uppercase tracking-widest">Awaiting Memories</p>
+                        <p className="text-[8px] md:text-[12px] font-black uppercase tracking-widest">Awaiting Memories</p>
                       </div>
                     )}
 
@@ -226,7 +226,7 @@ export default function Albums() {
                         <div className="w-4 h-4 sm:w-5 sm:h-5 md:w-8 md:h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
                           <Icon name="photo_album" size={10} className="sm:w-3 sm:h-3 md:w-4 md:h-4" />
                         </div>
-                        <span className="text-[8px] sm:text-[9px] md:text-[10px] font-black uppercase tracking-wider md:tracking-widest">{album.photo_count || 0} Photos</span>
+                        <span className="text-[8px] sm:text-[12px] md:text-[12px] font-black uppercase tracking-wider md:tracking-widest">{album.photo_count || 0} Photos</span>
                       </div>
                     </div>
                   </div>
@@ -234,7 +234,7 @@ export default function Albums() {
 
                 <div className="px-0.5 sm:px-1 md:px-4">
                   <h3 className="text-xs sm:text-base md:text-2xl font-bold text-slate-800 mb-0.5 md:mb-2 group-hover:text-primary transition-colors tracking-tight line-clamp-1">{album.name}</h3>
-                  <p className="text-slate-500 font-medium text-[9px] sm:text-xs md:text-sm line-clamp-1 md:line-clamp-2 leading-relaxed opacity-90">
+                  <p className="text-slate-500 font-medium text-[12px] sm:text-xs md:text-sm line-clamp-1 md:line-clamp-2 leading-relaxed opacity-90">
                     {album.description || '记载生命中的每一个闪光时刻...'}
                   </p>
                 </div>

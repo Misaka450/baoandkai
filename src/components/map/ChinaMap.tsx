@@ -379,9 +379,9 @@ export default function ChinaMap({ checkins, onProvinceClick, showHeatmap = fals
                     <>
                         <p className="text-sm font-bold text-slate-700">{tooltipData.name}</p>
                         {tooltipData.count > 0 ? (
-                            <p className="text-[10px] font-bold text-primary tracking-widest uppercase">{tooltipData.count} 个打卡</p>
+                            <p className="text-[12px] font-bold text-primary tracking-widest uppercase">{tooltipData.count} 个打卡</p>
                         ) : (
-                            <p className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">暂未打卡</p>
+                            <p className="text-[12px] font-bold text-slate-500 tracking-widest uppercase">暂未打卡</p>
                         )}
                     </>
                 )}

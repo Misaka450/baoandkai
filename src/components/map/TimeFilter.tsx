@@ -52,7 +52,7 @@ export default function TimeFilter({
             <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3 sm:gap-4">
                 {/* 年份选择 */}
                 <div className="flex items-center gap-2 w-full sm:w-auto">
-                    <Icon name="calendar_today" size={18} className="text-slate-400" />
+                    <Icon name="calendar_today" size={18} className="text-slate-500" />
                     <select
                         value={selectedYear || ''}
                         onChange={(e) => onYearChange(e.target.value || null)}
@@ -67,7 +67,7 @@ export default function TimeFilter({
 
                 {/* 月份选择 */}
                 <div className="flex items-center gap-2 w-full sm:w-auto">
-                    <Icon name="event" size={18} className="text-slate-400" />
+                    <Icon name="event" size={18} className="text-slate-500" />
                     <select
                         value={selectedMonth || ''}
                         onChange={(e) => onMonthChange(e.target.value || null)}

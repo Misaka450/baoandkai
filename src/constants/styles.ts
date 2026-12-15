@@ -55,14 +55,14 @@ export const CARD_VARIANTS = {
         container: 'rounded-[1.5rem] bg-gradient-to-br from-slate-50 to-gray-50/50 border border-slate-100/80 shadow-[0_4px_24px_rgba(0,0,0,0.04)] p-5',
         hover: 'hover:shadow-[0_8px_32px_rgba(0,0,0,0.08)] hover:-translate-y-0.5',
         title: 'text-sm font-bold text-slate-700',
-        subtitle: 'text-[10px] font-bold text-slate-400 uppercase tracking-widest',
+        subtitle: 'text-[12px] font-bold text-slate-500 uppercase tracking-widest',
     },
     // 地图探索：更轻、半透明、强调图层感
     map: {
         container: 'rounded-[1.5rem] bg-white/70 backdrop-blur-xl border border-white/60 shadow-[0_4px_24px_rgba(0,0,0,0.04)] p-5',
         hover: 'hover:shadow-[0_8px_32px_rgba(0,0,0,0.08)] hover:bg-white/80',
         title: 'text-base font-black text-slate-800',
-        subtitle: 'text-[10px] font-bold text-primary uppercase tracking-widest',
+        subtitle: 'text-[12px] font-bold text-primary uppercase tracking-widest',
     },
 } as const
 

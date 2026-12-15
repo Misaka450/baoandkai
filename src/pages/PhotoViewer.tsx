@@ -327,7 +327,7 @@ export default function PhotoViewer() {
                 </button>
 
                 <div className="bg-black/40 backdrop-blur-md px-2.5 md:px-4 py-1 md:py-2 rounded-lg md:rounded-2xl border border-white/10">
-                    <span className="text-[9px] md:text-xs font-black text-white uppercase tracking-wider md:tracking-widest">
+                    <span className="text-[12px] md:text-xs font-black text-white uppercase tracking-wider md:tracking-widest">
                         {currentIndex + 1} / {images.length}
                     </span>
                 </div>

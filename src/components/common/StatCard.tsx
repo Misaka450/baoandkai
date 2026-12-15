@@ -50,7 +50,7 @@ function StatCard({
       )}
       <div className="text-center">
         <div className={`text-3xl md:text-4xl font-black ${text} drop-shadow-sm leading-none mb-1`}>{value}</div>
-        <div className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">{label}</div>
+        <div className="text-[12px] font-bold text-slate-500 uppercase tracking-widest">{label}</div>
       </div>
     </motion.div>
   )

@@ -68,7 +68,7 @@ export default function OnThisDayCard() {
                       {yearsAgo} 年前的今天
                     </span>
                   </h3>
-                  <p className="text-xs text-slate-400 font-medium">时光漫步 · 记录这一刻的温存</p>
+                  <p className="text-xs text-slate-500 font-medium">时光漫步 · 记录这一刻的温存</p>
                 </div>
               </div>
 
@@ -118,7 +118,7 @@ export default function OnThisDayCard() {
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between text-xs text-slate-400 mt-4 pt-3 border-t border-slate-100">
+                    <div className="flex items-center justify-between text-xs text-slate-500 mt-4 pt-3 border-t border-slate-100">
                       <div className="flex items-center gap-1.5">
                         {ev.location && (
                           <span className="inline-flex items-center gap-1 text-morandi-pink font-medium">
@@ -127,7 +127,7 @@ export default function OnThisDayCard() {
                           </span>
                         )}
                       </div>
-                      <span className="font-mono text-slate-400">{ev.date}</span>
+                      <span className="font-mono text-slate-500">{ev.date}</span>
                     </div>
                   </div>
                 </div>
@@ -150,7 +150,7 @@ export default function OnThisDayCard() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover/p:opacity-100 transition-opacity flex flex-col justify-end p-2.5 text-white">
                         <span className="text-xs font-bold truncate">{p.caption || p.album_name}</span>
-                        {p.location && <span className="text-[10px] text-white/80 truncate">{p.location}</span>}
+                        {p.location && <span className="text-[12px] text-white/80 truncate">{p.location}</span>}
                       </div>
                     </div>
                   ))}
@@ -159,7 +159,7 @@ export default function OnThisDayCard() {
             </div>
 
             {/* 底部寄语 */}
-            <div className="mt-6 pt-4 border-t border-morandi-pink/15 flex items-center justify-center text-xs text-slate-400 font-medium tracking-wide">
+            <div className="mt-6 pt-4 border-t border-morandi-pink/15 flex items-center justify-center text-xs text-slate-500 font-medium tracking-wide">
               <span>时光缓缓，我们一直在一起 💕</span>
             </div>
           </div>

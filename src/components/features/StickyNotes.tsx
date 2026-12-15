@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../../contexts/AuthContext'
 import { notesService } from '../../services/apiService'
@@ -38,6 +38,13 @@ export default function StickyNotes() {
   const [selectedColor, setSelectedColor] = useState('pink')
   const [showAddModal, setShowAddModal] = useState(false)
   const [deleteConfirmId, setDeleteConfirmId] = useState<number | string | null>(null)
+
+  // 「记一下」悬浮按钮派发事件后打开新增弹窗（仅管理员可新增，与页面内添加卡片一致）
+  useEffect(() => {
+    const open = () => { if (isAdmin) setShowAddModal(true) }
+    window.addEventListener('bbkk:open-sticky-note', open)
+    return () => window.removeEventListener('bbkk:open-sticky-note', open)
+  }, [isAdmin])
 
   // 使用 React Query 获取便签数据，自动缓存和刷新
   const { data: notesData, isLoading } = useQuery({
@@ -96,7 +103,7 @@ export default function StickyNotes() {
   if (isLoading) return <StickyNotesSkeleton />
 
   return (
-    <div className={`${RESPONSIVE_GRID} !gap-4 md:!gap-8`}>
+    <div id="sticky-notes-section" className={`${RESPONSIVE_GRID} !gap-4 md:!gap-8`}>
       {notes.map((note, idx) => {
         const colorKey = (note.color && colorMap[note.color]) ? note.color : Object.keys(colorMap)[idx % Object.keys(colorMap).length] || 'pink'
         const style = colorMap[colorKey]!
@@ -104,7 +111,7 @@ export default function StickyNotes() {
         const rotation = rotations[idx % rotations.length]
         return (
           <div key={note.id} className={`${style.bg} p-6 sm:p-8 md:p-10 py-8 sm:py-10 md:py-12 rounded-2xl border ${style.border} flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] shadow-xl ${style.shadow} cursor-default group relative ${rotation}`}>
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 text-stone-400/80 drop-shadow-sm group-hover:scale-110 transition-transform">
+            <div className="absolute top-4 left-1/2 -translate-x-1/2 text-stone-500/80 drop-shadow-sm transition-transform">
               <Icon name="push_pin" size={24} />
             </div>
 
@@ -117,7 +124,7 @@ export default function StickyNotes() {
                 </span>
               </div>
               <div className="flex items-center space-x-3">
-                <span className={`text-[11px] ${style.text} opacity-40 font-bold uppercase tracking-widest`}>
+                <span className={`text-[12px] ${style.text} opacity-40 font-bold uppercase tracking-widest`}>
                   {note.created_at ? formatDate(note.created_at, 'short') : 'JUST NOW'}
                 </span>
                 {isAdmin && (
@@ -140,7 +147,7 @@ export default function StickyNotes() {
           onClick={() => setShowAddModal(true)}
           className="border-2 border-dashed border-gray-200 p-8 rounded-[2.5rem] flex flex-col items-center justify-center text-gray-300 hover:border-primary/50 hover:text-primary transition-all group cursor-pointer min-h-[160px]"
         >
-          <Icon name="add_circle" size={48} className="mb-4 group-hover:scale-110 transition-transform" />
+          <Icon name="add_circle" size={48} className="mb-4 transition-transform" />
           <p className="font-bold">记录下一段回忆</p>
         </div>
       )}
@@ -154,7 +161,7 @@ export default function StickyNotes() {
         <div className="space-y-4">
           {/* 莫兰迪便签颜色自选 */}
           <div>
-            <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">选择贴纸颜色</span>
+            <span className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">选择贴纸颜色</span>
             <div className="flex items-center space-x-3">
               {Object.entries(colorMap).map(([cKey, cVal]) => (
                 <button

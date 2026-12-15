@@ -164,7 +164,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                     removeToast(item.id);
                   }}
                   aria-label="关闭提示"
-                  className="p-1 rounded-full text-stone-400 hover:text-stone-600 transition-colors flex-shrink-0"
+                  className="p-1 rounded-full text-stone-500 hover:text-stone-600 transition-colors flex-shrink-0"
                 >
                   <Icon name="close" size={14} />
                 </button>

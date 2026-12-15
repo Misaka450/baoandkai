@@ -417,11 +417,11 @@ export default function AnniversaryCountdown() {
 
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-2 sm:mb-4">
-              <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold bg-white/80 text-rose-600 shadow-sm border border-rose-100">
+              <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full text-[12px] sm:text-xs font-bold bg-white/80 text-rose-600 shadow-sm border border-rose-100">
                 <Icon name="favorite" size={12} className="text-rose-500 sm:w-3.5 sm:h-3.5" />
                 恋爱相伴日常
               </span>
-              <span className="text-[10px] sm:text-xs font-semibold text-slate-400">
+              <span className="text-[12px] sm:text-xs font-semibold text-slate-500">
                 始于 {formatDate(anniversaryObj, 'short')}
               </span>
             </div>
@@ -438,12 +438,12 @@ export default function AnniversaryCountdown() {
             </div>
           </div>
 
-          <div className="hidden sm:flex relative z-10 pt-2 sm:pt-4 border-t border-rose-200/40 items-center justify-between text-[10px] sm:text-xs text-slate-500 font-medium">
+          <div className="hidden sm:flex relative z-10 pt-2 sm:pt-4 border-t border-rose-200/40 items-center justify-between text-[12px] sm:text-xs text-slate-500 font-medium">
             <span className="flex items-center gap-1 text-rose-500/90 font-semibold truncate">
               <Icon name="auto_awesome" size={12} className="shrink-0" />
               每分每秒，都因为有你而格外闪耀
             </span>
-            <span className="text-slate-400 shrink-0">
+            <span className="text-slate-500 shrink-0">
               Day by day
             </span>
           </div>
@@ -465,12 +465,12 @@ export default function AnniversaryCountdown() {
             <div className="relative z-10">
               <div className="flex items-center justify-between mb-2 sm:mb-4">
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200/60 shadow-sm flex items-center gap-1">
+                  <span className="px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full text-[12px] sm:text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200/60 shadow-sm flex items-center gap-1">
                     <Icon name={nearestHero.icon} size={12} className="text-rose-500 sm:w-3.5 sm:h-3.5" />
                     最近期待 · {nearestHero.badgeText}
                   </span>
                 </div>
-                <span className="text-[10px] sm:text-xs font-semibold text-slate-400">
+                <span className="text-[12px] sm:text-xs font-semibold text-slate-500">
                   目标：{nearestHero.targetDate}
                 </span>
               </div>
@@ -480,7 +480,7 @@ export default function AnniversaryCountdown() {
                   <h3 className="text-base sm:text-2xl md:text-3xl font-black text-slate-800 tracking-tight mb-0.5 sm:mb-1">
                     {nearestHero.title}
                   </h3>
-                  <p className="text-slate-500 text-[11px] sm:text-sm">
+                  <p className="text-slate-500 text-[12px] sm:text-sm">
                     {nearestHero.subtitle || '心中最甜的约定，正在悄悄靠近'}
                   </p>
                 </div>
@@ -489,7 +489,7 @@ export default function AnniversaryCountdown() {
               {/* Highlight number display & Progress */}
               <div className="bg-slate-50/50 sm:bg-slate-50/70 border border-slate-100/80 rounded-xl sm:rounded-3xl p-2.5 sm:p-5 md:p-6 mb-2 sm:mb-4 flex items-center justify-between gap-3 sm:gap-4">
                 <div>
-                  <div className="text-[9px] sm:text-xs uppercase tracking-wider text-slate-400 font-bold mb-0.5">
+                  <div className="text-[12px] sm:text-xs uppercase tracking-wider text-slate-500 font-bold mb-0.5">
                     Counting down
                   </div>
                   <div className="flex items-baseline gap-1 sm:gap-2">
@@ -503,7 +503,7 @@ export default function AnniversaryCountdown() {
 
                 {/* Progress Visualizer Ring/Pill */}
                 <div className="flex flex-col items-end justify-center">
-                  <div className="text-[9px] sm:text-xs text-slate-400 font-semibold mb-1">
+                  <div className="text-[12px] sm:text-xs text-slate-500 font-semibold mb-1">
                     {nearestHero.isToday ? '🎉 就在今天！' : '期盼指数'}
                   </div>
                   <div className="w-24 sm:w-36 h-2 sm:h-3 bg-slate-200/80 rounded-full overflow-hidden p-0.5">
@@ -520,7 +520,7 @@ export default function AnniversaryCountdown() {
               </div>
             </div>
 
-            <div className="hidden sm:flex relative z-10 items-center justify-between text-[10px] sm:text-xs text-slate-400 font-medium pt-1 sm:pt-2">
+            <div className="hidden sm:flex relative z-10 items-center justify-between text-[12px] sm:text-xs text-slate-500 font-medium pt-1 sm:pt-2">
               <span className="flex items-center gap-1 text-rose-500 font-medium truncate">
                 <Icon name="auto_awesome" size={12} className="shrink-0" />
                 愿所有的奔赴，都是因为爱与期待
@@ -553,7 +553,7 @@ export default function AnniversaryCountdown() {
                     <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-white/80 shadow-sm flex items-center justify-center">
                       <Icon name={card.icon} size={15} className={`sm:w-[18px] sm:h-[18px] ${card.textClass}`} />
                     </div>
-                    <span className={`px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold ${card.tagBgClass} ${card.textClass}`}>
+                    <span className={`px-2 sm:px-2.5 py-0.5 rounded-full text-[12px] sm:text-xs font-bold ${card.tagBgClass} ${card.textClass}`}>
                       {card.badgeText}
                     </span>
                   </div>
@@ -564,13 +564,13 @@ export default function AnniversaryCountdown() {
                       title="删除此倒数日"
                       aria-label="删除此倒数日"
                       onClick={(e) => handleDeleteCustom(card.id, e)}
-                      className="opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity p-1 sm:p-1.5 rounded-lg sm:rounded-xl bg-white/70 hover:bg-rose-50 text-slate-400 hover:text-rose-500 shadow-sm cursor-pointer"
+                      className="opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity p-1 sm:p-1.5 rounded-lg sm:rounded-xl bg-white/70 hover:bg-rose-50 text-slate-500 hover:text-rose-500 shadow-sm cursor-pointer"
                     >
                       <Icon name="delete" size={14} className="sm:w-4 sm:h-4" />
                     </button>
                   )}
                   {!card.isCustom && isNearest && (
-                    <span className="text-[10px] sm:text-[11px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full bg-rose-500 text-white shadow-sm">
+                    <span className="text-[12px] sm:text-[12px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full bg-rose-500 text-white shadow-sm">
                       NEXT
                     </span>
                   )}
@@ -579,14 +579,14 @@ export default function AnniversaryCountdown() {
                 <h4 className="text-base sm:text-lg font-black text-slate-800 tracking-tight line-clamp-1 mb-0.5 sm:mb-1">
                   {card.title}
                 </h4>
-                <p className="text-[11px] sm:text-xs text-slate-500 line-clamp-1 mb-3 sm:mb-5">
+                <p className="text-[12px] sm:text-xs text-slate-500 line-clamp-1 mb-3 sm:mb-5">
                   {card.subtitle || `约定日期: ${card.targetDate}`}
                 </p>
               </div>
 
               {/* Card Footer: Days Counter */}
               <div className="relative z-10 pt-2.5 sm:pt-4 border-t border-slate-900/5 flex items-baseline justify-between">
-                <span className="text-[10px] sm:text-xs font-semibold text-slate-400">
+                <span className="text-[12px] sm:text-xs font-semibold text-slate-500">
                   {card.targetDate}
                 </span>
 
@@ -595,19 +595,19 @@ export default function AnniversaryCountdown() {
                     <span className="text-base sm:text-xl font-black text-rose-500">就是今天！🎉</span>
                   ) : card.isPassed ? (
                     <>
-                      <span className="text-[10px] sm:text-xs font-bold text-slate-400">已过去</span>
+                      <span className="text-[12px] sm:text-xs font-bold text-slate-500">已过去</span>
                       <span className="text-xl sm:text-2xl font-black text-slate-700 tabular-nums font-sans">
                         {Math.abs(card.daysRemaining)}
                       </span>
-                      <span className="text-[10px] sm:text-xs font-bold text-slate-400">天</span>
+                      <span className="text-[12px] sm:text-xs font-bold text-slate-500">天</span>
                     </>
                   ) : (
                     <>
-                      <span className="text-[10px] sm:text-xs font-bold text-slate-400">还有</span>
+                      <span className="text-[12px] sm:text-xs font-bold text-slate-500">还有</span>
                       <span className="text-2xl sm:text-3xl font-black text-slate-800 tabular-nums font-sans">
                         {card.daysRemaining}
                       </span>
-                      <span className="text-[10px] sm:text-xs font-bold text-rose-500">天</span>
+                      <span className="text-[12px] sm:text-xs font-bold text-rose-500">天</span>
                     </>
                   )}
                 </div>
@@ -701,7 +701,7 @@ export default function AnniversaryCountdown() {
                     }`}
                   >
                     <Icon name={ic.name} size={20} />
-                    <span className="text-[10px] font-medium">{ic.label}</span>
+                    <span className="text-[12px] font-medium">{ic.label}</span>
                   </button>
                 )
               })}

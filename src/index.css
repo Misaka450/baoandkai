@@ -202,35 +202,31 @@
   }
 
   .premium-badge {
-    @apply px-3 py-1 bg-primary/10 text-primary text-[10px] font-black rounded-full uppercase tracking-widest shadow-sm;
+    @apply px-3 py-1 bg-primary/10 text-primary text-[12px] font-black rounded-full uppercase tracking-widest shadow-sm;
   }
 
-  /* 统一卡片悬停效果 */
+  /*
+   * 动效收敛为同一套语言：
+   * - 卡片（hover-card）：仅上浮 + 阴影加深，不放大，避免“每个组件自己想的”手感；
+   * - 按钮/可点元素（btn-press / interactive）：仅 :active 按压缩放，hover 不再放大图标或自身。
+   */
   .hover-card {
     @apply transition-all duration-500;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .hover-card:hover {
-      transform: translateY(-4px) scale(1.02);
+      transform: translateY(-4px);
       box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
     }
   }
 
-  /* 统一按钮点击反馈 */
   .btn-press {
     @apply transition-all duration-150 active:scale-95;
   }
 
-  /* 统一交互元素悬停效果 */
   .interactive {
     @apply transition-all duration-200 active:scale-95;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .interactive:hover {
-      @apply scale-105;
-    }
   }
 }
 

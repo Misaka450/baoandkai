@@ -58,7 +58,7 @@ export default function ProvinceDetailLoader({
                     </button>
                     <div className="text-right">
                         <h3 className="text-2xl font-black text-slate-800">{province?.name ?? provinceName}</h3>
-                        <p className="text-[10px] font-bold text-primary uppercase tracking-widest">
+                        <p className="text-[12px] font-bold text-primary uppercase tracking-widest">
                             正在加载城市边界
                         </p>
                     </div>
@@ -74,7 +74,7 @@ export default function ProvinceDetailLoader({
     if (!province) {
         return (
             <div className="text-center py-16">
-                <p className="text-slate-400 font-bold">未找到省份数据</p>
+                <p className="text-slate-500 font-bold">未找到省份数据</p>
             </div>
         )
     }

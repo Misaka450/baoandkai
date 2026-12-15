@@ -77,7 +77,7 @@ export default function CoupleFeatures() {
       <main className="max-w-6xl mx-auto px-3.5 md:px-6 pb-20 md:pb-32 pt-[calc(4.25rem+env(safe-area-inset-top,0px))] sm:pt-28 md:pt-40 relative">
         <header className="text-center mb-4 sm:mb-6 md:mb-12 animate-fade-in">
           <h1 className="text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-gradient tracking-tight mb-1 sm:mb-1.5 md:mb-6">情侣专属功能</h1>
-          <p className="hidden sm:block text-slate-400 font-bold text-[10px] sm:text-xs md:text-sm uppercase tracking-widest leading-relaxed mb-3 sm:mb-4 md:mb-8">
+          <p className="hidden sm:block text-slate-500 font-bold text-[12px] sm:text-xs md:text-sm uppercase tracking-widest leading-relaxed mb-3 sm:mb-4 md:mb-8">
             Special features for our love journey
           </p>
           <ModuleSubNav section="couple" className="mb-0" />
@@ -102,7 +102,7 @@ export default function CoupleFeatures() {
                 <h2 className="text-2xl font-black text-slate-800">时间胶囊</h2>
               </div>
             </div>
-            <p className="text-slate-400 mb-6">查看已创建的时间胶囊，等待未来的惊喜解锁。</p>
+            <p className="text-slate-500 mb-6">查看已创建的时间胶囊，等待未来的惊喜解锁。</p>
 
             <TimeCapsuleList 
               capsules={timeCapsules}
@@ -141,13 +141,13 @@ export default function CoupleFeatures() {
                       致未来的我们
                     </h3>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1 font-mono">
+                  <p className="text-[12px] text-slate-500 mt-1 font-mono">
                     Time Capsule · Written from the Past
                   </p>
                 </div>
 
                 {/* 邮戳印记 */}
-                <div className="text-right font-mono text-[10px] text-stone-400 bg-stone-100/80 px-2.5 py-1 rounded-md border border-stone-200/60">
+                <div className="text-right font-mono text-[12px] text-stone-500 bg-stone-100/80 px-2.5 py-1 rounded-md border border-stone-200/60">
                   <div>POST: {formatDate(selectedCapsule.createdAt, 'dot')}</div>
                   <div className="text-rose-500 font-bold">OPEN: {formatDate(selectedCapsule.unlockDate, 'dot')}</div>
                 </div>
@@ -162,7 +162,7 @@ export default function CoupleFeatures() {
 
               {/* 底部情侣印章 */}
               <div className="mt-8 pt-4 border-t border-stone-200/60 flex items-center justify-between">
-                <div className="text-xs text-slate-400 font-serif italic">
+                <div className="text-xs text-slate-500 font-serif italic">
                   “念念不忘，必有回响。”
                 </div>
 
@@ -185,7 +185,7 @@ export default function CoupleFeatures() {
                     setShowDeleteConfirm(selectedCapsule.id)
                     handleCloseCapsule()
                   }}
-                  className="px-4 py-2 text-xs font-bold text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all"
+                  className="px-4 py-2 text-xs font-bold text-slate-500 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all"
                 >
                   删除这封信
                 </button>
@@ -249,7 +249,7 @@ export default function CoupleFeatures() {
               <Icon name="schedule" size={40} className="text-amber-500" />
             </div>
             <h3 className="text-xl font-bold text-slate-800 mb-2">时间胶囊正在等待解锁</h3>
-            <p className="text-slate-400 leading-relaxed">
+            <p className="text-slate-500 leading-relaxed">
               这枚时间胶囊还在沉睡中，请耐心等待约定的日期到来。<br />
               届时再来开启这份来自过去的惊喜吧～
             </p>

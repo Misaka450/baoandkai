@@ -130,7 +130,7 @@ const AdminSettings = () => {
                                     type="text"
                                     value={config.coupleName1}
                                     onChange={(e) => setConfig({ ...config, coupleName1: e.target.value })}
-                                    className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                                    className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
                                     placeholder="TA 的昵称（例如：包包）"
                                 />
                             </div>
@@ -143,7 +143,7 @@ const AdminSettings = () => {
                                     type="text"
                                     value={config.coupleName2}
                                     onChange={(e) => setConfig({ ...config, coupleName2: e.target.value })}
-                                    className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                                    className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
                                     placeholder="你的昵称（例如：恺恺）"
                                 />
                             </div>
@@ -168,7 +168,7 @@ const AdminSettings = () => {
                                     type="text"
                                     value={config.homeTitle || ''}
                                     onChange={(e) => setConfig({ ...config, homeTitle: e.target.value })}
-                                    className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                                    className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
                                     placeholder="首页标题（例如：包包和恺恺的小窝）"
                                 />
                             </div>
@@ -181,7 +181,7 @@ const AdminSettings = () => {
                                     type="text"
                                     value={config.homeSubtitle || ''}
                                     onChange={(e) => setConfig({ ...config, homeSubtitle: e.target.value })}
-                                    className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                                    className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
                                     placeholder="首页副标题（例如：遇见你，是银河赠予我的糖。）"
                                 />
                             </div>
@@ -211,7 +211,7 @@ const AdminSettings = () => {
                             <div className="space-y-6">
                                 {/* TA 的头像 */}
                                 <div>
-                                    <label className="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1 mb-2 block">TA 的头像</label>
+                                    <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1 mb-2 block">TA 的头像</label>
                                     <div className="flex flex-wrap gap-2 mb-3">
                                         {presetAvatars.slice(0, 4).map((avatar) => (
                                             <button
@@ -232,16 +232,16 @@ const AdminSettings = () => {
                                                     <div className="flex flex-col items-center justify-center">
                                                         <div className="relative w-8 h-8">
                                                             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-                                                            <div className="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-primary">
+                                                            <div className="absolute inset-0 flex items-center justify-center text-[12px] font-bold text-primary">
                                                                 {uploadProgress?.percent || 0}%
                                                             </div>
                                                         </div>
-                                                        {uploadProgress && <span className="text-[8px] text-slate-400 font-mono scale-90">{uploadProgress.speed}KB/s</span>}
+                                                        {uploadProgress && <span className="text-[8px] text-slate-500 font-mono scale-90">{uploadProgress.speed}KB/s</span>}
                                                     </div>
                                                 ) : config.customAvatar1 ? (
                                                     <img src={config.customAvatar1} alt="Preview" className="w-full h-full object-cover rounded-full" />
                                                 ) : (
-                                                    <Icon name="add_photo_alternate" size={20} className="text-slate-400" />
+                                                    <Icon name="add_photo_alternate" size={20} className="text-slate-500" />
                                                 )}
                                                 {!config.customAvatar1 && <input ref={fileInputRef1} type="file" accept="image/*" onChange={(e) => handleAvatarUpload(e, 'avatar1')} className="hidden" />}
                                             </label>
@@ -261,12 +261,12 @@ const AdminSettings = () => {
                                             )}
                                         </div>
                                     </div>
-                                    {config.avatar1 && <div className="text-xs text-slate-400">当前：自定义头像</div>}
+                                    {config.avatar1 && <div className="text-xs text-slate-500">当前：自定义头像</div>}
                                 </div>
 
                                 {/* 你的头像 */}
                                 <div>
-                                    <label className="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1 mb-2 block">你的头像</label>
+                                    <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1 mb-2 block">你的头像</label>
                                     <div className="flex flex-wrap gap-2 mb-3">
                                         {presetAvatars.slice(4, 8).map((avatar) => (
                                             <button
@@ -287,16 +287,16 @@ const AdminSettings = () => {
                                                     <div className="flex flex-col items-center justify-center">
                                                         <div className="relative w-8 h-8">
                                                             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-                                                            <div className="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-primary">
+                                                            <div className="absolute inset-0 flex items-center justify-center text-[12px] font-bold text-primary">
                                                                 {uploadProgress?.percent || 0}%
                                                             </div>
                                                         </div>
-                                                        {uploadProgress && <span className="text-[8px] text-slate-400 font-mono scale-90">{uploadProgress.speed}KB/s</span>}
+                                                        {uploadProgress && <span className="text-[8px] text-slate-500 font-mono scale-90">{uploadProgress.speed}KB/s</span>}
                                                     </div>
                                                 ) : config.customAvatar2 ? (
                                                     <img src={config.customAvatar2} alt="Preview" className="w-full h-full object-cover rounded-full" />
                                                 ) : (
-                                                    <Icon name="add_photo_alternate" size={20} className="text-slate-400" />
+                                                    <Icon name="add_photo_alternate" size={20} className="text-slate-500" />
                                                 )}
                                                 {!config.customAvatar2 && <input ref={fileInputRef2} type="file" accept="image/*" onChange={(e) => handleAvatarUpload(e, 'avatar2')} className="hidden" />}
                                             </label>
@@ -316,7 +316,7 @@ const AdminSettings = () => {
                                             )}
                                         </div>
                                     </div>
-                                    {config.avatar2 && <div className="text-xs text-slate-400">当前：自定义头像</div>}
+                                    {config.avatar2 && <div className="text-xs text-slate-500">当前：自定义头像</div>}
                                 </div>
                             </div>
                         </Card>
@@ -336,7 +336,7 @@ const AdminSettings = () => {
                                 <div className="text-4xl font-black text-primary mb-1">
                                     {daysCount}
                                 </div>
-                                <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+                                <div className="text-xs font-bold text-slate-500 uppercase tracking-widest">
                                     DAYS TOGETHER
                                 </div>
                                 <div className="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-500">

@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLoveTimer } from '../hooks/useLoveTimer'
 import { useConfig } from '../hooks/useConfig'
@@ -17,6 +18,19 @@ export default function Home() {
   const [isHeartPopping, setIsHeartPopping] = useState(false)
   const [isPrecisionOpen, setIsPrecisionOpen] = useState(false)
   const timeTogether = useLoveTimer(config.anniversaryDate, isPrecisionOpen)
+  const location = useLocation()
+
+  // 「记一下」从其他页面跳回首页时，滚动到碎碎念区并打开新增弹窗
+  useEffect(() => {
+    const state = location.state as { openStickyNote?: boolean } | null
+    if (!state?.openStickyNote) return
+    const timer = setTimeout(() => {
+      document.getElementById('sticky-notes-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      window.dispatchEvent(new CustomEvent('bbkk:open-sticky-note'))
+    }, 350)
+    return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const handleHeartClick = () => {
     setIsHeartPopping(true)
@@ -74,7 +88,7 @@ export default function Home() {
                 aria-label="传递心意"
                 className={`absolute w-11 h-11 sm:w-14 sm:h-14 bg-white rounded-full shadow-xl flex items-center justify-center group border-2 border-[#FFEDF3] transition-all duration-300 active:scale-90 ${isHeartPopping ? 'animate-heart-pop scale-125' : 'animate-elastic'}`}
               >
-                <Icon name="favorite" size={24} className="text-[#FF8BB1] group-hover:scale-125 transition-transform sm:w-7 sm:h-7" />
+                <Icon name="favorite" size={24} className="text-[#FF8BB1]  transition-transform sm:w-7 sm:h-7" />
               </button>
             </div>
 
@@ -98,7 +112,7 @@ export default function Home() {
           <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black mb-2 sm:mb-4 tracking-tight text-gradient antialiased py-0.5 sm:py-1">
             {config.homeTitle}
           </h1>
-          <p className="text-slate-400 text-xs sm:text-sm md:text-lg max-w-2xl mx-auto leading-relaxed font-medium italic opacity-80 px-4 mb-4 sm:mb-8">
+          <p className="text-slate-500 text-xs sm:text-sm md:text-lg max-w-2xl mx-auto leading-relaxed font-medium italic opacity-80 px-4 mb-4 sm:mb-8">
             "{config.homeSubtitle}"
           </p>
 
@@ -121,7 +135,7 @@ export default function Home() {
 
               <div className="relative z-10 flex flex-col items-center">
                 {/* 上行文案：字间距舒展、温和 */}
-                <span className="text-[11px] sm:text-xs md:text-sm tracking-[0.25em] sm:tracking-[0.3em] font-medium text-slate-400 uppercase mb-2 sm:mb-3">
+                <span className="text-[12px] sm:text-xs md:text-sm tracking-[0.25em] sm:tracking-[0.3em] font-medium text-slate-500 uppercase mb-2 sm:mb-3">
                   我们相恋的第
                 </span>
 
@@ -136,7 +150,7 @@ export default function Home() {
                 </div>
 
                 {/* 下方低调小字与展开指示 */}
-                <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-400 hover:text-slate-600 transition-colors">
+                <div className="flex items-center gap-1.5 text-[12px] sm:text-xs text-slate-500 hover:text-slate-600 transition-colors">
                   <span>从 {startDateStr} 至今</span>
                   <span className="opacity-40">·</span>
                   <span className="flex items-center gap-1 font-medium">
@@ -144,7 +158,7 @@ export default function Home() {
                     <motion.span
                       animate={{ rotate: isPrecisionOpen ? 180 : 0 }}
                       transition={{ duration: 0.25 }}
-                      className="inline-block text-[10px]"
+                      className="inline-block text-[12px]"
                     >
                       ▾
                     </motion.span>
@@ -165,7 +179,7 @@ export default function Home() {
                   >
                     <div className="pt-3 sm:pt-4 border-t border-stone-200/50 flex flex-col items-center gap-2.5 sm:gap-3">
                       {/* 温柔相伴年月天 */}
-                      <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-1.5 rounded-full bg-[#FFEDF3]/70 border border-[#FF8BB1]/20 text-[11px] sm:text-xs md:text-sm font-medium text-stone-700 shadow-sm flex-wrap justify-center">
+                      <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-1.5 rounded-full bg-[#FFEDF3]/70 border border-[#FF8BB1]/20 text-[12px] sm:text-xs md:text-sm font-medium text-stone-700 shadow-sm flex-wrap justify-center">
                         <span className="text-[#FF8BB1] text-xs">🌱</span>
                         <span>已温柔相伴</span>
                         <span className="font-semibold text-stone-900">{timeTogether.years}</span>
@@ -177,18 +191,18 @@ export default function Home() {
                       </div>
 
                       {/* 精密计时时分秒 */}
-                      <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full bg-white/70 border border-white shadow-sm text-[11px] sm:text-xs md:text-sm text-stone-600 backdrop-blur-md">
+                      <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full bg-white/70 border border-white shadow-sm text-[12px] sm:text-xs md:text-sm text-stone-600 backdrop-blur-md">
                         <span className="text-[#6BBFFF] text-xs">⏱️</span>
-                        <span className="text-slate-400">精密计时</span>
+                        <span className="text-slate-500">精密计时</span>
                         <div className="flex items-center gap-1 sm:gap-1.5 font-mono font-bold text-slate-800 tabular-nums text-xs sm:text-sm md:text-base">
                           <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-[#EBF7FF] text-[#3b82f6]">
                             {String(timeTogether.hours).padStart(2, '0')}
                           </span>
-                          <span className="text-slate-400">:</span>
+                          <span className="text-slate-500">:</span>
                           <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-[#FFF9EB] text-[#d97706]">
                             {String(timeTogether.minutes).padStart(2, '0')}
                           </span>
-                          <span className="text-slate-400">:</span>
+                          <span className="text-slate-500">:</span>
                           <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-[#FFF0F0] text-[#e11d48]">
                             {String(timeTogether.seconds).padStart(2, '0')}
                           </span>
@@ -212,7 +226,7 @@ export default function Home() {
             }
           }}
         >
-          <span className="text-[10px] sm:text-[11px] font-bold tracking-widest uppercase">滑动查看更多美好</span>
+          <span className="text-[12px] sm:text-[12px] font-bold tracking-widest uppercase">滑动查看更多美好</span>
           <Icon name="expand_more" size={18} />
         </div>
       </div>
@@ -231,7 +245,7 @@ export default function Home() {
                 </span>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-800 tracking-tight">碎碎念</h2>
               </div>
-              <p className="text-slate-400 font-bold text-xs sm:text-sm uppercase tracking-widest">Little things that make us smile</p>
+              <p className="text-slate-500 font-bold text-xs sm:text-sm uppercase tracking-widest">Little things that make us smile</p>
             </div>
           </div>
 

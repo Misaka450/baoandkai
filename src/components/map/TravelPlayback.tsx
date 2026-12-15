@@ -366,7 +366,7 @@ export default function TravelPlayback({ checkins, onClose }: TravelPlaybackProp
                     <div className="w-12 h-12 rounded-full bg-primary/20 text-primary flex items-center justify-center text-xl animate-pulse">
                         ✈️
                     </div>
-                    <p className="text-slate-400 text-xs tracking-widest uppercase">正在准备航线地图...</p>
+                    <p className="text-slate-500 text-xs tracking-widest uppercase">正在准备航线地图...</p>
                 </div>
             </div>,
             document.body
@@ -386,7 +386,7 @@ export default function TravelPlayback({ checkins, onClose }: TravelPlaybackProp
                         ✈️
                     </div>
                     <h3 className="text-xl font-bold mb-2">时光航线静待启程</h3>
-                    <p className="text-slate-400 text-sm mb-6 leading-relaxed">
+                    <p className="text-slate-500 text-sm mb-6 leading-relaxed">
                         目前还没有包含省份位置信息的足迹打卡记录哦。和心爱的人去更多地方看看，留下一张张温馨打卡吧！
                     </p>
                     <button
@@ -427,11 +427,11 @@ export default function TravelPlayback({ checkins, onClose }: TravelPlaybackProp
                             <h2 className="font-bold text-sm sm:text-base tracking-wide bg-gradient-to-r from-amber-200 via-rose-200 to-indigo-200 bg-clip-text text-transparent">
                                 旅途时光漫游
                             </h2>
-                            <span className="hidden sm:inline-block text-[10px] uppercase tracking-widest text-slate-400 font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10">
+                            <span className="hidden sm:inline-block text-[12px] uppercase tracking-widest text-slate-500 font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10">
                                 Flight Route Playback
                             </span>
                         </div>
-                        <p className="text-xs text-slate-400 font-mono flex items-center gap-1.5 mt-0.5">
+                        <p className="text-xs text-slate-500 font-mono flex items-center gap-1.5 mt-0.5">
                             <span>第 <strong className="text-amber-300 font-bold">{currentIndex + 1}</strong> 站</span>
                             <span className="opacity-40">/</span>
                             <span>共 {totalPoints} 站</span>
@@ -442,14 +442,14 @@ export default function TravelPlayback({ checkins, onClose }: TravelPlaybackProp
                 {/* 右上角操作区 */}
                 <div className="flex items-center gap-2">
                     {/* 快捷键提示 (仅大屏显示) */}
-                    <div className="hidden lg:flex items-center gap-1.5 text-[11px] text-slate-400 bg-white/5 px-3 py-1 rounded-full border border-white/5">
-                        <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300">Space</kbd>
+                    <div className="hidden lg:flex items-center gap-1.5 text-[12px] text-slate-500 bg-white/5 px-3 py-1 rounded-full border border-white/5">
+                        <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-[12px] text-slate-300">Space</kbd>
                         <span>播放</span>
                         <span className="opacity-30">·</span>
-                        <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300">←/→</kbd>
+                        <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-[12px] text-slate-300">←/→</kbd>
                         <span>切站</span>
                         <span className="opacity-30">·</span>
-                        <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300">Esc</kbd>
+                        <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-[12px] text-slate-300">Esc</kbd>
                         <span>退出</span>
                     </div>
 
@@ -611,7 +611,7 @@ export default function TravelPlayback({ checkins, onClose }: TravelPlaybackProp
                                             stroke={isCurrent ? '#FFFFFF' : '#1E293B'}
                                             strokeWidth={isCurrent ? 2 : 1}
                                             filter={isCurrent ? 'url(#glowEffect)' : undefined}
-                                            className="transition-all duration-300 group-hover:scale-125"
+                                            className="transition-all duration-300"
                                         />
 
                                         {/* 省份名/城市微型文本标签 */}
@@ -664,13 +664,13 @@ export default function TravelPlayback({ checkins, onClose }: TravelPlaybackProp
                                                     : ''}
                                             </span>
                                         </div>
-                                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-amber-200 border border-white/10 font-medium">
+                                        <span className="text-[12px] px-2 py-0.5 rounded-full bg-white/10 text-amber-200 border border-white/10 font-medium">
                                             {currentSeason?.emoji} {currentSeason?.name}
                                         </span>
                                     </div>
 
                                     {/* 打卡日期 */}
-                                    <div className="text-[11px] text-slate-400 mb-2.5 font-mono flex items-center gap-1.5">
+                                    <div className="text-[12px] text-slate-500 mb-2.5 font-mono flex items-center gap-1.5">
                                         <span>📅 {formatPlaybackDate(currentPoint.checkin.date)}</span>
                                         <span className="opacity-40">|</span>
                                         <span>第 {currentIndex + 1} 站</span>
@@ -695,7 +695,7 @@ export default function TravelPlayback({ checkins, onClose }: TravelPlaybackProp
                                             {currentPoint.checkin.title || '漫游打卡'}
                                         </h4>
                                         {currentPoint.checkin.description && (
-                                            <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                                            <p className="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
                                                 {currentPoint.checkin.description}
                                             </p>
                                         )}
@@ -732,19 +732,19 @@ export default function TravelPlayback({ checkins, onClose }: TravelPlaybackProp
                                         <div className="text-xl sm:text-2xl font-extrabold text-amber-300 font-mono">
                                             {grandFinaleStats.provincesCount}
                                         </div>
-                                        <div className="text-[11px] text-slate-400 mt-0.5">打卡省份</div>
+                                        <div className="text-[12px] text-slate-500 mt-0.5">打卡省份</div>
                                     </div>
                                     <div className="bg-white/5 border border-white/10 rounded-2xl p-3">
                                         <div className="text-xl sm:text-2xl font-extrabold text-rose-300 font-mono">
                                             {grandFinaleStats.citiesCount}
                                         </div>
-                                        <div className="text-[11px] text-slate-400 mt-0.5">漫游城市</div>
+                                        <div className="text-[12px] text-slate-500 mt-0.5">漫游城市</div>
                                     </div>
                                     <div className="bg-white/5 border border-white/10 rounded-2xl p-3">
                                         <div className="text-xl sm:text-2xl font-extrabold text-sky-300 font-mono">
                                             {grandFinaleStats.totalStations}
                                         </div>
-                                        <div className="text-[11px] text-slate-400 mt-0.5">珍贵足迹</div>
+                                        <div className="text-[12px] text-slate-500 mt-0.5">珍贵足迹</div>
                                     </div>
                                 </div>
 
@@ -781,7 +781,7 @@ export default function TravelPlayback({ checkins, onClose }: TravelPlaybackProp
                 <div className="max-w-4xl mx-auto flex flex-col gap-2.5">
                     {/* 进度指示条与站点选择器 */}
                     <div className="flex items-center gap-3">
-                        <span className="text-[11px] font-mono text-slate-400 w-12 text-right">
+                        <span className="text-[12px] font-mono text-slate-500 w-12 text-right">
                             {currentIndex + 1} / {totalPoints}
                         </span>
 
@@ -798,7 +798,7 @@ export default function TravelPlayback({ checkins, onClose }: TravelPlaybackProp
                         </div>
 
                         {/* 当前站城市名小标签 */}
-                        <span className="text-[11px] font-medium text-amber-300 w-20 truncate">
+                        <span className="text-[12px] font-medium text-amber-300 w-20 truncate">
                             {currentPoint?.checkin.city || currentPoint?.provinceData.name || ''}
                         </span>
                     </div>
@@ -814,7 +814,7 @@ export default function TravelPlayback({ checkins, onClose }: TravelPlaybackProp
                                     className={`px-2.5 py-1 text-xs rounded-lg font-mono font-medium transition-all cursor-pointer ${
                                         speed === rate
                                             ? 'bg-amber-400 text-slate-950 shadow-sm'
-                                            : 'text-slate-400 hover:text-white'
+                                            : 'text-slate-500 hover:text-white'
                                     }`}
                                 >
                                     {rate}x

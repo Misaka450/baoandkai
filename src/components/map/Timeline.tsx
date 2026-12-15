@@ -58,7 +58,7 @@ export default function Timeline({ checkins, onCheckinClick, onNavigateToMap }: 
                             <h2 className="text-3xl font-black text-slate-800">{year}年</h2>
                         </div>
                         <div className="flex-1 h-px bg-gradient-to-r from-primary/20 to-transparent" />
-                        <span className="text-sm font-bold text-slate-400 uppercase tracking-widest">
+                        <span className="text-sm font-bold text-slate-500 uppercase tracking-widest">
                             {yearCheckins.length} 次足迹
                         </span>
                     </div>
@@ -103,10 +103,10 @@ export default function Timeline({ checkins, onCheckinClick, onNavigateToMap }: 
                                             <div className="flex flex-col sm:flex-row">
                                                 {/* 日期区域 */}
                                                 <div className="w-full sm:w-24 bg-gradient-to-br from-slate-50 to-slate-100 px-3.5 py-2 sm:p-4 flex flex-row sm:flex-col items-center justify-between sm:justify-center border-b sm:border-b-0 sm:border-r border-slate-100">
-                                                    <span className="text-xs font-bold text-slate-400 uppercase">
+                                                    <span className="text-xs font-bold text-slate-500 uppercase">
                                                         {dateInfo.month}.{dateInfo.day}
                                                     </span>
-                                                    <span className="text-[10px] font-bold text-slate-300 uppercase sm:mt-1">
+                                                    <span className="text-[12px] font-bold text-slate-300 uppercase sm:mt-1">
                                                         {weekday}
                                                     </span>
                                                 </div>
@@ -118,12 +118,12 @@ export default function Timeline({ checkins, onCheckinClick, onNavigateToMap }: 
                                                             <h3 className="font-black text-base sm:text-lg text-slate-800 mb-1">
                                                                 {checkin.title}
                                                             </h3>
-                                                            <div className="flex items-center gap-2 text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">
+                                                            <div className="flex items-center gap-2 text-slate-500 text-xs font-bold uppercase tracking-widest mb-2">
                                                                 <Icon name="location_on" size={12} className="text-primary/40 flex-shrink-0" />
                                                                 <span className="truncate">{checkin.province}{checkin.city ? ` · ${checkin.city}` : ''}</span>
                                                             </div>
                                                             {checkin.description && (
-                                                                <p className={`text-slate-400 text-xs leading-relaxed ${
+                                                                <p className={`text-slate-500 text-xs leading-relaxed ${
                                                                     isExpanded ? '' : 'line-clamp-2'
                                                                 }`}>
                                                                     {checkin.description}
@@ -152,7 +152,7 @@ export default function Timeline({ checkins, onCheckinClick, onNavigateToMap }: 
                                                                 e.stopPropagation()
                                                                 onNavigateToMap(checkin.province, checkin.city || undefined)
                                                             }}
-                                                            className="mt-3 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/5 hover:bg-primary/10 text-primary text-[11px] font-bold transition-all"
+                                                            className="mt-3 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/5 hover:bg-primary/10 text-primary text-[12px] font-bold transition-all"
                                                         >
                                                             <Icon name="map" size={12} />
                                                             在地图上查看

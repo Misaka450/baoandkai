@@ -138,9 +138,9 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
                   <p className="text-xs text-rose-600 font-mono break-all leading-relaxed mb-2">{this.state.error.toString()}</p>
 
                   {this.state.errorInfo && this.state.errorInfo.componentStack && (
-                    <details className="text-[11px] text-slate-400">
+                    <details className="text-[12px] text-slate-500">
                       <summary className="cursor-pointer hover:text-slate-600">组件堆栈跟踪</summary>
-                      <pre className="mt-2 overflow-auto max-h-36 text-[10px] font-mono p-2 bg-white/60 rounded-xl">
+                      <pre className="mt-2 overflow-auto max-h-36 text-[12px] font-mono p-2 bg-white/60 rounded-xl">
                         {this.state.errorInfo.componentStack}
                       </pre>
                     </details>

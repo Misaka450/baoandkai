@@ -85,12 +85,12 @@ export default function AnnualReport({ checkins, year, onClose }: AnnualReportPr
                         </div>
                         <div className="min-w-0">
                             <h2 className="text-lg sm:text-2xl font-black text-slate-800 truncate">{year}年度旅行报告</h2>
-                            <p className="text-slate-400 text-[10px] sm:text-xs font-bold uppercase tracking-widest">Annual Travel Report</p>
+                            <p className="text-slate-500 text-[12px] sm:text-xs font-bold uppercase tracking-widest">Annual Travel Report</p>
                         </div>
                     </div>
                     <button
                         onClick={onClose}
-                        className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/80 flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-white transition-all shadow-sm flex-shrink-0"
+                        className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/80 flex items-center justify-center text-slate-500 hover:text-slate-600 hover:bg-white transition-all shadow-sm flex-shrink-0"
                     >
                         <Icon name="close" size={20} />
                     </button>
@@ -105,21 +105,21 @@ export default function AnnualReport({ checkins, year, onClose }: AnnualReportPr
                             whileHover={{ scale: 1.05 }}
                         >
                             <div className="text-2xl sm:text-4xl font-black text-[#FF8BB1] mb-1 sm:mb-2">{stats.provinces}</div>
-                            <div className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider sm:tracking-widest">去过的省份</div>
+                            <div className="text-[12px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider sm:tracking-widest">去过的省份</div>
                         </motion.div>
                         <motion.div
                             className="bg-gradient-to-br from-[#EBF7FF] to-[#E0F0FF] p-3 sm:p-6 rounded-2xl sm:rounded-3xl text-center"
                             whileHover={{ scale: 1.05 }}
                         >
                             <div className="text-2xl sm:text-4xl font-black text-[#6BBFFF] mb-1 sm:mb-2">{stats.cities}</div>
-                            <div className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider sm:tracking-widest">去过的城市</div>
+                            <div className="text-[12px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider sm:tracking-widest">去过的城市</div>
                         </motion.div>
                         <motion.div
                             className="bg-gradient-to-br from-[#F0FFF4] to-[#E0FFE9] p-3 sm:p-6 rounded-2xl sm:rounded-3xl text-center"
                             whileHover={{ scale: 1.05 }}
                         >
                             <div className="text-2xl sm:text-4xl font-black text-[#6BCB77] mb-1 sm:mb-2">{stats.totalCheckins}</div>
-                            <div className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider sm:tracking-widest">总足迹数</div>
+                            <div className="text-[12px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider sm:tracking-widest">总足迹数</div>
                         </motion.div>
                     </div>
 
@@ -139,7 +139,7 @@ export default function AnnualReport({ checkins, year, onClose }: AnnualReportPr
                             </div>
                             <div className="flex items-end gap-3">
                                 <span className="text-2xl sm:text-3xl font-black text-slate-800">{stats.favoriteCity.name}</span>
-                                <span className="text-xs sm:text-sm font-bold text-slate-400 mb-0.5 sm:mb-1">打卡 {stats.favoriteCity.count} 次</span>
+                                <span className="text-xs sm:text-sm font-bold text-slate-500 mb-0.5 sm:mb-1">打卡 {stats.favoriteCity.count} 次</span>
                             </div>
                         </motion.div>
                     )}
@@ -168,8 +168,8 @@ export default function AnnualReport({ checkins, year, onClose }: AnnualReportPr
                                         }`}
                                         style={{ height: `${Math.max(20, count * 10)}px` }}
                                     />
-                                    <span className="text-[10px] font-bold text-slate-400 sm:hidden">{idx + 1}</span>
-                                    <span className="hidden sm:inline text-[10px] font-bold text-slate-400">{monthNames[idx]}</span>
+                                    <span className="text-[12px] font-bold text-slate-500 sm:hidden">{idx + 1}</span>
+                                    <span className="hidden sm:inline text-[12px] font-bold text-slate-500">{monthNames[idx]}</span>
                                 </div>
                             ))}
                         </div>
@@ -190,7 +190,7 @@ export default function AnnualReport({ checkins, year, onClose }: AnnualReportPr
                                 <h4 className="font-bold text-slate-600 text-sm">第一次旅行</h4>
                             </div>
                             <p className="text-sm font-bold text-slate-800 mb-1">{stats.firstTrip?.title || '暂无记录'}</p>
-                            <p className="text-xs text-slate-400">{stats.firstTrip ? formatDate(stats.firstTrip.date, 'short') : '-'}</p>
+                            <p className="text-xs text-slate-500">{stats.firstTrip ? formatDate(stats.firstTrip.date, 'short') : '-'}</p>
                         </motion.div>
 
                         <motion.div
@@ -206,7 +206,7 @@ export default function AnnualReport({ checkins, year, onClose }: AnnualReportPr
                                 <h4 className="font-bold text-slate-600 text-sm">最后一次旅行</h4>
                             </div>
                             <p className="text-sm font-bold text-slate-800 mb-1">{stats.lastTrip?.title || '暂无记录'}</p>
-                            <p className="text-xs text-slate-400">{stats.lastTrip ? formatDate(stats.lastTrip.date, 'short') : '-'}</p>
+                            <p className="text-xs text-slate-500">{stats.lastTrip ? formatDate(stats.lastTrip.date, 'short') : '-'}</p>
                         </motion.div>
                     </div>
                 </div>

@@ -79,7 +79,7 @@ export default function AlbumDetail() {
     if (!albumDetail) {
         return (
             <div className="min-h-[100dvh] pt-[calc(5rem+env(safe-area-inset-top,0px))] md:pt-40 flex items-center justify-center px-4">
-                <div className="text-center text-slate-400">
+                <div className="text-center text-slate-500">
                     <Icon name="photo_library" size={60} className="mx-auto mb-4 opacity-20 md:w-20 md:h-20" />
                     <p className="text-lg md:text-xl font-black text-slate-800 mb-2">相册不存在</p>
                     <button
@@ -121,13 +121,13 @@ export default function AlbumDetail() {
                     <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-gradient tracking-tight mb-2 md:mb-4 px-12 md:px-0">{albumDetail.name}</h1>
 
                     {albumDetail.description && (
-                        <p className="text-slate-400 font-medium text-xs md:text-sm italic max-w-lg mx-auto leading-relaxed px-4">
+                        <p className="text-slate-500 font-medium text-xs md:text-sm italic max-w-lg mx-auto leading-relaxed px-4">
                             "{albumDetail.description}"
                         </p>
                     )}
 
                     <div className="flex items-center justify-center gap-2 mt-4 md:mt-6">
-                        <span className="premium-badge text-[11px] md:text-xs py-1 px-3">
+                        <span className="premium-badge text-[12px] md:text-xs py-1 px-3">
                             <Icon name="photo_library" size={12} className="mr-1 md:w-3.5 md:h-3.5" />
                             {albumPhotos.length} Photos
                         </span>
@@ -136,7 +136,7 @@ export default function AlbumDetail() {
 
                 {/* 照片网格 */}
                 {albumPhotos.length === 0 ? (
-                    <div className="text-center py-16 md:py-24 text-slate-400">
+                    <div className="text-center py-16 md:py-24 text-slate-500">
                         <Icon name="photo_library" size={60} className="mx-auto mb-4 opacity-20 animate-float md:w-20 md:h-20" />
                         <p className="text-lg md:text-xl font-black text-slate-800 mb-1 md:mb-2">相册空空如也</p>
                         <p className="text-xs md:text-sm font-medium">去后台写下我们的故事吧~</p>
@@ -166,7 +166,7 @@ export default function AlbumDetail() {
                                 {/* 照片标题 - 移动端常显，桌面端悬停滑入 */}
                                 {photo.caption && (
                                     <div className="absolute bottom-0 left-0 right-0 p-2 md:p-4 bg-gradient-to-t from-black/80 to-transparent translate-y-0 md:translate-y-full md:group-hover:translate-y-0 transition-transform duration-300">
-                                        <p className="text-white text-[9px] md:text-[10px] font-black uppercase tracking-wider md:tracking-widest line-clamp-1">{photo.caption}</p>
+                                        <p className="text-white text-[12px] md:text-[12px] font-black uppercase tracking-wider md:tracking-widest line-clamp-1">{photo.caption}</p>
                                     </div>
                                 )}
                             </div>

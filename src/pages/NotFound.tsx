@@ -22,7 +22,7 @@ export default function NotFound() {
         </div>
 
         <h1 className="text-3xl md:text-4xl font-black text-slate-800 mb-4">页面走丢啦~</h1>
-        <p className="text-slate-400 text-base md:text-lg max-w-md mx-auto mb-10 leading-relaxed">
+        <p className="text-slate-500 text-base md:text-lg max-w-md mx-auto mb-10 leading-relaxed">
           别担心，这只是一个小小的迷路。<br />
           让我们回到温暖的小窝吧。
         </p>

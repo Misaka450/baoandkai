@@ -117,7 +117,7 @@ export default function FoodStats({ checkins }: FoodStatsProps) {
                         <div className="w-9 h-9 rounded-xl bg-[#FFEDF3] flex items-center justify-center">
                             <Icon name="restaurant" size={18} className="text-[#FF8BB1]" />
                         </div>
-                        <span className="text-sm font-bold text-slate-400">打卡</span>
+                        <span className="text-sm font-bold text-slate-500">打卡</span>
                     </div>
                     <div className="text-3xl font-black text-slate-800">{stats.totalCheckins}</div>
                 </motion.div>
@@ -130,7 +130,7 @@ export default function FoodStats({ checkins }: FoodStatsProps) {
                         <div className="w-9 h-9 rounded-xl bg-[#EBF7FF] flex items-center justify-center">
                             <Icon name="location_on" size={18} className="text-[#6BBFFF]" />
                         </div>
-                        <span className="text-sm font-bold text-slate-400">餐厅</span>
+                        <span className="text-sm font-bold text-slate-500">餐厅</span>
                     </div>
                     <div className="text-3xl font-black text-slate-800">{stats.totalRestaurants}</div>
                 </motion.div>
@@ -143,7 +143,7 @@ export default function FoodStats({ checkins }: FoodStatsProps) {
                         <div className="w-9 h-9 rounded-xl bg-[#FFF3E0] flex items-center justify-center">
                             <Icon name="favorite" size={18} className="text-[#FF9800]" />
                         </div>
-                        <span className="text-sm font-bold text-slate-400">综合评分</span>
+                        <span className="text-sm font-bold text-slate-500">综合评分</span>
                     </div>
                     <div className="text-3xl font-black text-slate-800">{stats.avgOverall}</div>
                 </motion.div>
@@ -156,7 +156,7 @@ export default function FoodStats({ checkins }: FoodStatsProps) {
                         <div className="w-9 h-9 rounded-xl bg-[#F0FFF4] flex items-center justify-center">
                             <Icon name="local_fire_department" size={18} className="text-[#6BCB77]" />
                         </div>
-                        <span className="text-sm font-bold text-slate-400">最爱菜系</span>
+                        <span className="text-sm font-bold text-slate-500">最爱菜系</span>
                     </div>
                     <div className="text-xl font-black text-slate-800 truncate">
                         {stats.cuisineStats[0]?.name || '-'}
@@ -185,7 +185,7 @@ export default function FoodStats({ checkins }: FoodStatsProps) {
                     ].map(item => (
                         <div key={item.label} className="text-center p-4 bg-slate-50 rounded-2xl">
                             <div className="text-2xl font-black mb-1" style={{ color: item.color }}>{item.value}</div>
-                            <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">{item.label}</div>
+                            <div className="text-xs font-bold text-slate-500 uppercase tracking-widest">{item.label}</div>
                         </div>
                     ))}
                 </div>
@@ -210,7 +210,7 @@ export default function FoodStats({ checkins }: FoodStatsProps) {
                                 <div className="flex-1">
                                     <div className="flex items-center justify-between mb-1">
                                         <span className="text-sm font-bold text-slate-700">{cuisine.name}</span>
-                                        <span className="text-xs font-bold text-slate-400">{cuisine.count}次 · {percentage}%</span>
+                                        <span className="text-xs font-bold text-slate-500">{cuisine.count}次 · {percentage}%</span>
                                     </div>
                                     <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
                                         <motion.div
@@ -262,11 +262,11 @@ export default function FoodStats({ checkins }: FoodStatsProps) {
                             <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-2 mb-1">
                                     <span className="font-bold text-slate-800 truncate">{restaurant.name}</span>
-                                    <span className="text-[10px] px-2 py-0.5 bg-primary/10 text-primary rounded-full font-bold uppercase tracking-widest">
+                                    <span className="text-[12px] px-2 py-0.5 bg-primary/10 text-primary rounded-full font-bold uppercase tracking-widest">
                                         {restaurant.cuisine}
                                     </span>
                                 </div>
-                                <div className="flex items-center gap-3 text-xs text-slate-400">
+                                <div className="flex items-center gap-3 text-xs text-slate-500">
                                     <span>打卡 {restaurant.count} 次</span>
                                     <span>评分 {restaurant.avgRating.toFixed(1)}</span>
                                 </div>

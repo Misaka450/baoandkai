@@ -2,6 +2,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { lazy, Suspense } from 'react'
 import Navigation from './Navigation'
+import QuickCaptureFab from './QuickCaptureFab'
 import PageTransition from './PageTransition'
 
 const VinylPlayer = lazy(() => import('../VinylPlayer'))
@@ -37,6 +38,7 @@ export default function Layout() {
           <VinylPlayer />
         </Suspense>
       )}
+      {!isAdminPage && <QuickCaptureFab />}
 
       <main className={`relative z-10 ${isAdminPage ? '' : 'pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-12'}`}>
         <AnimatePresence mode="wait">
